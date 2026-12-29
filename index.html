@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="首尔的饭馆、咖啡、甜品、小店和拍照亭，附中韩文地址、评分、地图和推荐原帖。">
+<meta name="theme-color" content="#ece6f7">
+<title>首尔，慢慢逛 · 서울 산책</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --ink:#45405c; --soft:#6d6784; --line:#e4dff0; --sheet:#fffeff;
+  --lilac:#ece6f7; --mint:#e3f1e6; --sky:#e1edfa; --plum:#6d5aa8;
+  --ko:"Gowun Batang","Nanum Myeongjo","Batang","AppleMyungjo",serif;
+  --song:"Gowun Batang","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --zh:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --lace:radial-gradient(circle at 50% calc(100% - 9px),#000 8.8px,transparent 9.4px) 0 0/18px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 9px) no-repeat;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.75 var(--zh);background:#faf8fd radial-gradient(#ebe5f7 2px,transparent 2.4px) 0 0/22px 22px}
+[lang=ko]{font-family:var(--ko)}
+h1,h2,h3,.lead,.cats button,.from,.rec,.rk{font-family:var(--song)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+a{color:var(--plum)}
+.fabric{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+
+.top{position:relative;isolation:isolate;padding:44px 28px 54px;-webkit-mask:var(--lace);mask:var(--lace)}
+.top-in{max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:center}
+.hero{background:var(--sheet);padding:44px 42px 40px;border-radius:26px;outline:1.5px dashed #cdbfe9;outline-offset:-12px}
+.ko-line{color:var(--plum);font-size:21px}
+h1{font-size:clamp(36px,5vw,56px);font-weight:400;line-height:1.3;margin:6px 0 16px;letter-spacing:.02em}
+.lead{font-size:18px;max-width:22em;line-height:1.85}
+.from{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:24px;font-size:17px}
+select,input[type=search]{border:1px solid #d3c9ea;background:var(--sheet);border-radius:20px;padding:6px 14px;height:40px}
+.map{margin:0;text-align:center}
+.map svg{width:100%;max-width:380px;overflow:visible;display:block;margin:auto}
+.hoop{fill:#fff;stroke:#c9b8ea;stroke-width:6}
+.linen{stroke:#e9e2f6;stroke-width:1}
+.map .ring{fill:none;stroke:#8fbccb;stroke-dasharray:4 4}
+.map text{font-size:9.5px;fill:#56718a;font-family:var(--zh);paint-order:stroke;stroke:#eef7fa;stroke-width:3px;pointer-events:none}
+.map .area{font-family:var(--song);font-size:13px;fill:var(--ink)}
+.map .here{font-size:11px;font-weight:600;fill:var(--plum)}
+.map .dot{cursor:pointer;stroke:#fff;stroke-width:1.5}
+.map .dot:hover,.map .dot:focus{stroke:var(--ink);outline:none}
+.map .dot.off{opacity:.18}
+figcaption{display:inline-block;margin-top:10px;font-size:14px;background:var(--sheet);border-radius:14px;padding:2px 14px}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,254,255,.96);border-bottom:1px solid var(--line);padding:12px max(28px,calc((100% - 1124px)/2));margin-top:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cats button{border:0;background:none;padding:6px 16px;border-radius:22px;white-space:nowrap;min-height:42px;font-size:17px}
+.cats button:hover{background:#f4f0fb}
+.cats button[aria-pressed=true]{background:var(--lilac);font-weight:600}
+.cats .c-food[aria-pressed=true]{background:#d9eddf}.cats .c-shop[aria-pressed=true]{background:#d5e6f9}
+.cats .c-maker[aria-pressed=true]{background:#d5ede6}.cats .c-play[aria-pressed=true]{background:#d3ecf3}
+.cats .c-photo[aria-pressed=true]{background:#dddff8}.cats .c-sweet[aria-pressed=true]{background:#efe0f6}
+.cats small{font:400 12px var(--zh);color:var(--soft);margin-left:6px}
+.sub button{font-size:15px;min-height:36px;padding:3px 13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.tools input[type=search]{width:200px}
+.tools label{display:flex;align-items:center;cursor:pointer;border-radius:20px;padding:0 13px;height:38px;background:#f6f3fb}
+.tools label:has(:checked){background:#d9eddf;color:#2d5f45}
+.tools label:has(:focus-visible){outline:2px solid var(--plum)}
+.tools input[type=checkbox]{accent-color:#4f9270;margin:0 7px 0 0}
+
+.list{padding-top:22px}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:22px 16px 0}
+.jump a,.pill{font-family:var(--song);font-size:17px;background:var(--sheet);border:1px solid #d3c9ea;border-radius:22px;padding:6px 20px;text-decoration:none;color:var(--ink)}
+.jump a:hover,.pill:hover{background:var(--lilac)}
+section[id],#shops{scroll-margin-top:12px}
+.draw{padding-top:44px;padding-bottom:40px}
+.draw h2{margin-bottom:8px}
+.near{background:none!important;padding:0!important}
+.near select{margin-left:8px}
+.wheels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}
+.wheels>div{background:var(--sheet);border-radius:26px;box-shadow:0 0 0 1px var(--line);padding:20px 20px 24px;text-align:center}
+.wheels h3{font-size:22px;font-weight:600}
+.wheel svg{width:100%;max-width:320px;display:block;margin:10px auto 14px}
+.wheel text{font:9.6px var(--zh);fill:var(--ink)}
+.turn{transition:transform 3.2s cubic-bezier(.12,.7,.12,1)}
+.wheels .acts{border:0;padding:0;justify-content:center;gap:20px}
+.wheels .go{border:0;padding:9px 34px;font-family:var(--song);font-size:17px}
+.won{margin-top:14px;min-height:118px}
+.hit{font:600 20px/1.5 var(--song)}
+.won .acts{margin-top:6px}
+.more{grid-column:1/-1;justify-self:center;background:var(--sheet);border:1px solid #d3c9ea;border-radius:24px;padding:10px 40px;font-family:var(--song);font-size:17px}
+.more:hover{background:var(--lilac)}
+.paper.wide{max-width:none;margin-bottom:24px}
+.lilac h2{display:inline-block;background:var(--sheet);border-radius:26px;padding:4px 26px}
+.feels{margin-bottom:20px}
+.feels button{background:var(--sheet)}
+.wc{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 52px;margin-bottom:0}
+.wc h2{margin-bottom:8px}
+.wc h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.wc .pill{margin-top:10px}
+.wc .go{margin:14px 0 8px}
+.wc ul{margin-top:14px}
+#wc{list-style:none;padding:0;margin:14px 0 6px}
+#wc li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-top:1px dashed #d8cfec}
+#wc b{display:block;font-weight:600}
+#wc a{white-space:nowrap}
+.count{color:var(--soft);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:28px 24px}
+.card{background:var(--sheet);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.card:hover{box-shadow:0 0 0 1.5px #c9b8ea,0 10px 24px -14px rgba(109,90,168,.45)}
+.cover{height:158px;border:0;padding:0 26px 9px;width:100%;display:grid;place-items:center;position:relative;background:none;-webkit-mask:var(--lace);mask:var(--lace)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover b{position:relative;background:var(--sheet);font:400 19px/1.4 var(--ko);padding:9px 20px;border-radius:12px;outline:1px dashed #cbbfe6;outline-offset:-5px;text-align:center;word-break:keep-all}
+.ph{height:440px;width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;display:block}
+.in{padding:12px 20px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:20px;font-weight:600;line-height:1.45}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.kind{color:var(--soft);font-size:13px}
+.meta{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px}
+.meta strong{color:var(--plum);font-weight:600}
+.rec{font-size:16px;line-height:1.65}
+.badges{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin-top:auto;padding-top:4px}
+.badges span{background:#f4f1fa;border-radius:12px;padding:0 10px}
+.badges .t3{background:var(--mint)}.badges .mine{background:var(--lilac);color:#59469a}.badges .till{background:var(--sky);color:#2f5f94}
+.t3{color:#2f6b4c}.t2{color:#5b5779}.t1{color:#91506f}.t0{color:var(--soft)}
+.acts{display:flex;gap:16px;font-size:14px;border-top:1px dashed #d8cfec;padding-top:9px;align-items:center}
+.acts a,.link{color:var(--plum);background:none;border:0;padding:4px 0;text-decoration:none}
+.acts a:hover,.link:hover{text-decoration:underline}
+.fav{margin-left:auto;border:0;background:none;font-size:21px;line-height:1;padding:6px;color:#9187ae}
+.fav[aria-pressed=true]{color:#a865b8}
+.empty{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--soft)}
+
+.band{position:relative;isolation:isolate;margin-top:64px;padding:58px 0 66px;-webkit-mask:var(--lace);mask:var(--lace)}
+.band+.band{margin-top:22px}
+h2{font-size:30px;font-weight:400;margin-bottom:20px}
+h2 span{font-size:19px;color:var(--plum);margin-left:8px}
+.mint h2{display:inline-block;background:var(--sheet);border-radius:26px;padding:4px 26px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.routes>div{background:var(--sheet);border-radius:20px;padding:22px 24px}
+.routes h3{font-weight:600;font-size:20px}
+.rk{color:#3f7d5d}
+.routes ol{list-style:none;margin:12px 0;padding:0 0 0 20px;border-left:2px dotted #a6cfb2}
+.routes li{position:relative;padding:2px 0}
+.routes li:before{content:"";position:absolute;left:-26px;top:13px;width:10px;height:10px;border-radius:50%;background:#c3b1e6;box-shadow:0 0 0 3px #fff}
+.routes li button{border:0;background:none;padding:2px 0;text-align:left}
+.routes li button:hover{color:var(--plum);text-decoration:underline}
+.small,.routes p:last-child{font-size:14px;color:var(--soft)}
+.paper{max-width:680px;margin:auto;background:var(--sheet);border-radius:26px;padding:38px 46px;outline:1.5px dashed #a5c6ec;outline-offset:-12px}
+ul{padding-left:1.2em;margin:0 0 12px}
+li::marker{color:#a58fd6}
+footer{max-width:1180px;margin:auto;padding:28px 28px 60px;font-size:13px;color:var(--soft)}
+summary{cursor:pointer;color:var(--plum)}
+footer details{margin-bottom:8px}
+
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(520px,100vw);max-width:none;background:var(--sheet);color:var(--ink)}
+dialog::backdrop{background:rgba(84,72,122,.35)}
+dialog[open]{animation:in .25s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.d-in{padding:18px 28px 40px}
+.d-top{height:150px;position:relative}
+.d-top svg{width:100%;height:100%;display:block;-webkit-mask:var(--lace);mask:var(--lace)}
+.x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--sheet);font-size:20px}
+.d-in h2{margin:0;font-size:27px;font-weight:600;line-height:1.4}
+.d-in .kn{font-size:19px;color:var(--plum)}
+.d-in dl{margin:18px 0;display:grid;grid-template-columns:76px 1fr;gap:12px 10px}
+.d-in dt{color:var(--soft);font-size:14px;line-height:1.95}
+.d-in dd{margin:0}
+.d-in h3{font-size:19px;font-weight:600;margin:26px 0 8px}
+.go{display:block;text-align:center;background:var(--plum);color:#fff;border-radius:24px;padding:11px;text-decoration:none}
+.go:hover{background:#5b4994}
+.d-in iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:#fff}
+.src{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+
+@media(max-width:800px){
+  .top{padding:22px 16px 34px}
+  .top-in{grid-template-columns:1fr;gap:24px}
+  .hero{padding:34px 30px 32px}
+  .map svg{max-width:320px}
+  .wrap{padding:0 16px}
+  .bar{padding:8px 16px}
+  .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tools>*{flex:none}
+  .tools input[type=search]{width:170px}
+  .grid,.wheels,.wc{grid-template-columns:1fr}
+  .won{min-height:0}
+  .jump{gap:6px}.jump a{padding:5px 14px;font-size:16px}
+  .paper{padding:34px 32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="top">
+  <svg class="fabric" aria-hidden="true"><rect width="100%" height="100%" fill="url(#cafe-floral)"/></svg>
+  <div class="top-in">
+    <div class="hero">
+      <p class="ko-line" lang="ko">서울 산책, 천천히</p>
+      <h1>首尔，慢慢逛</h1>
+      <label class="from">从哪里出发 <select id="start"></select></label>
+    </div>
+    <figure class="map"><svg id="map" viewBox="-170 -170 340 340" role="group" aria-label="附近店铺方位图"></svg><figcaption id="mapcap">点一颗小圆点，看看是哪家店</figcaption></figure>
+  </div>
+</header>
+
+<nav class="jump" aria-label="跳到"><a href="#draw">抽一家</a><a href="#shops">找店</a><a href="#photo">人生四格</a><a href="#toilet">找厕所</a><a href="#walk">顺路走</a><a href="#refund">退税</a></nav>
+
+<section class="wrap draw" id="draw">
+  <h2>今天去哪家 <span lang="ko">오늘 뭐 먹지?</span></h2>
+  <div class="tools"><button class="pill" data-me>用我的位置</button><label class="near">走多远 <select id="radius"><option value="600">600 米内</option><option value="1200" selected>1.2 公里内</option><option value="2500">2.5 公里内</option><option value="99999">都可以</option></select></label></div>
+  <div class="wheels"><div id="w0" class="c-food"></div><div id="w1" class="c-cafe"></div><div id="w2" class="c-sweet"></div></div>
+</section>
+
+<div id="shops">
+<nav class="bar" aria-label="分类与筛选">
+  <div class="cats" id="cats"></div>
+  <div class="cats sub" id="subs" hidden></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜店名、菜名、商品" aria-label="搜索">
+    <select id="area" aria-label="地区"></select>
+    <select id="sort" aria-label="排序"><option value="d">离我最近</option><option value="r">评分最高</option><option value="t">推荐最可靠</option></select>
+    <label><input type="checkbox" id="fTrust">高可信</label>
+    <label><input type="checkbox" id="fTax">能退税</label>
+    <label><input type="checkbox" id="fMine">站长收藏</label>
+    <label><input type="checkbox" id="fFav">我的收藏</label>
+    <label><input type="checkbox" id="fPhoto">看原帖照片</label>
+  </div>
+</nav>
+
+  <div class="wrap list">
+    <p id="count" class="count" aria-live="polite"></p>
+    <section id="grid" class="grid" aria-label="店铺"></section>
+  </div>
+</div>
+
+<main>
+  <section class="band lilac" id="photo">
+    <svg class="fabric" aria-hidden="true"><rect width="100%" height="100%" fill="url(#photo-daisy)"/></svg>
+    <div class="wrap"><h2>人生四格 <span lang="ko">네컷사진</span></h2>
+      <div class="paper wide"><ul>
+        <li>一次大多 ₩4,000–8,000，带几张 ₩1,000 纸币最稳。</li>
+        <li>晚上六点到十点最挤，弘大不少店 24 小时开。</li>
+        <li>每格只有约 10 秒，进去前先想好姿势。</li>
+        <li>拍完马上扫码存图：Haru Film 和 Photogray 只留 24 小时，人生四格和 Photoism 大约 3 天。</li>
+      </ul><p class="small">来自 <a href="https://www.threads.com/@southeast_korea_jin/post/DhK6ibWGfSH" target="_blank" rel="noopener">@southeast_korea_jin</a> 和 <a href="https://www.threads.com/@elevclinic_drlee/post/DgwCECDgPgV" target="_blank" rel="noopener">@elevclinic_drlee</a> 的帖子。</p></div>
+      <div class="cats feels" id="feels"></div>
+      <div class="grid" id="photos"></div></div>
+  </section>
+
+  <section class="band sky" id="toilet">
+    <svg class="fabric" aria-hidden="true"><rect width="100%" height="100%" fill="url(#play-sprig)"/></svg>
+    <div class="wrap"><div class="paper wide wc">
+      <div><h2>找厕所 <span lang="ko">화장실</span></h2>
+        <p id="wcfrom"></p><button class="pill" data-me>用我的位置</button>
+        <ol id="wc"></ol><button class="link" data-wc>再看 6 个</button></div>
+      <div><h3>附近没有？搜“开放厕所”</h3>
+        <p>韩文是 <b lang="ko">개방화장실</b>，指允许路人使用的楼内厕所。</p>
+        <a class="go" href="https://map.naver.com/p/search/%EA%B0%9C%EB%B0%A9%ED%99%94%EC%9E%A5%EC%8B%A4" target="_blank" rel="noopener">在 NAVER 地图搜</a>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%B0%A9%ED%99%94%EC%9E%A5%EC%8B%A4" target="_blank" rel="noopener">在 Google Maps 搜</a></p>
+        <ul>
+          <li>首尔地铁站大多有免费厕所，很多在闸机外面。</li>
+          <li>弘大入口站在闸机外，明洞站和江南站在闸机里。</li>
+          <li>已经进站才发现在外面，按闸机旁的呼叫按钮，站务员常会放行。</li>
+          <li>百货公司的厕所也能用。随身带一包纸巾。</li>
+        </ul>
+        <p>问路：<b lang="ko">화장실 어디예요?</b>（厕所在哪里？）</p>
+        <p class="small">来自 <a href="https://www.threads.com/@sakurami_ii/post/DhhSzd5D3je" target="_blank" rel="noopener">@sakurami_ii</a> 和 <a href="https://www.threads.com/@korea.arrival_/post/DhE-CU1GJHb" target="_blank" rel="noopener">@korea.arrival_</a> 的帖子。厕所位置来自 OpenStreetMap，可能不全。</p></div>
+    </div></div>
+  </section>
+
+  <section class="band mint" id="walk">
+    <svg class="fabric" aria-hidden="true"><rect width="100%" height="100%" fill="url(#food-dots)"/></svg>
+    <div class="wrap"><h2>顺路走 <span lang="ko">산책 코스</span></h2><div id="routes" class="routes"></div></div>
+  </section>
+
+  <section class="band sky" id="refund">
+    <svg class="fabric" aria-hidden="true"><rect width="100%" height="100%" fill="url(#shop-daisy)"/></svg>
+    <div class="wrap"><div class="paper">
+      <h2>退税 <span lang="ko">택스리펀</span></h2>
+      <ul>
+        <li>同一家店单次满 ₩15,000 起，有些店门槛更高。</li>
+        <li>带护照原件，照片常常不行。</li>
+        <li>店内即时退：单笔不满 ₩1,000,000，整趟累计不超过 ₩5,000,000。</li>
+        <li>不能当场退的，拿退税单到机场办。</li>
+      </ul>
+      <p>付款前问一句：<b lang="ko">택스리펀 되나요?</b>（可以退税吗？）</p>
+    </div></div>
+  </section>
+</main>
+<footer>
+  <details><summary>可信度是什么意思</summary><p>高：亲身去过，写得具体，也有别人佐证。中：清单或一句话推荐。低：赞助、品牌账号或带货帖。说的是帖子，不是店好不好。</p></details>
+  <p>评分和营业时间查于 2026 年 12 月 25 日至 29 日，出发前请再看一眼地图。距离是直线距离，坐标来自 © OpenStreetMap contributors。照片和文字属于各帖原作者。</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div id="dbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+// 攻略数据。改店铺只需要改这个文件。
+// 评分为 2026-12-25 至 12-29 从 Google 搜索的商家面板抄录；null = 没查到，不代替填写。
+const CHECKED = "2026-12-29";
+const STARTS = [
+  { id: "hongdae", zh: "弘大入口站", ko: "홍대입구역", lat: 37.5572, lng: 126.9245 },
+  { id: "sinchon", zh: "新村站", ko: "신촌역 2호선", lat: 37.5552, lng: 126.9368 },
+  { id: "anguk", zh: "安国站", ko: "안국역", lat: 37.5765, lng: 126.9854 },
+  { id: "myeongdong", zh: "明洞站", ko: "명동역", lat: 37.5609, lng: 126.9863 },
+  { id: "seongsu", zh: "圣水站", ko: "성수역", lat: 37.5446, lng: 127.0559 },
+];
+
+const CATS = [
+  { id: "food", zh: "吃饭", ko: "밥집" },
+  { id: "cafe", zh: "咖啡", ko: "카페" },
+  { id: "sweet", zh: "甜品面包", ko: "디저트" },
+  { id: "shop", zh: "购物", ko: "쇼핑" },
+  { id: "maker", zh: "主理人店", ko: "작은 가게" },
+  { id: "photo", zh: "人生四格", ko: "네컷사진" },
+  { id: "play", zh: "玩", ko: "놀거리" },
+];
+
+// 帖子：stats 只写实际打开原帖看到的互动数
+const POSTS = {
+  dak:    { u: "_ybseogemitsa", id: "DEXCZJMyijV", d: "2025-01-03", stats: "907 赞 · 45 评论" },
+  suje:   { u: "imzzangyo", id: "Dd-v13lIKT2", d: "2026-10-02", stats: "3 赞" },
+  gimbap: { u: "lovelygleam_joon", id: "DP6FI25ETbR", d: "2025-10-17", stats: "12 赞 · 2 评论" },
+  oats:   { u: "yi_han.w", id: "DM7NVbEzHlL", d: "2025-08-04", stats: "4 赞" },
+  zl:     { u: "zl0430", id: "DHyoga2yRQC", d: "2025-03-30", stats: "164 赞 · 2 评论" },
+  raven:  { u: "raven.diary", id: "C6OlHNqvR-i", d: "2024-04-26" },
+  reet:   { u: "yonhee_rei", id: "DZtvT1JkQzD", d: "2026-06-18", stats: "2 赞" },
+  lazy:   { u: "lazy.food", id: "Df7Pa1ImATd", d: "2026-11-19" },
+  fatty:  { u: "fattygirlllll", id: "DThP4DvkygC", d: "2026-01-15", stats: "190 赞 · 3 评论" },
+  jin:    { u: "jin_jin_life_", id: "DBIX8eQSORb", d: "2024-10-15", stats: "191 赞 · 6 评论" },
+  nelly:  { u: "nellydyu", id: "DIYTzAESAeJ", d: "2025-04-13" },
+  taste:  { u: "taste_urban", id: "DQsybtUDO5J", d: "2025-11-06", stats: "4 赞" },
+  bibi:   { u: "bibidays_", id: "DST3Y41j7tj", d: "2025-12-15" },
+  ssooy:  { u: "__ssooy", id: "DHWE5SCTmLo", d: "2025-03-18", stats: "1 赞（是一条留言）" },
+  rool:   { u: "roolez553", id: "DW8bSBMmI9W", d: "2026-04-10", stats: "119 赞 · 2 评论" },
+  kitto:  { u: "kitto.tw", id: "DWbUtGXjLtX", d: "2026-03-28", stats: "18 赞" },
+  wow:    { u: "wowpass_twhk", id: "DUu4bqfCZHX", d: "2026-02-14", stats: "51 赞 · 3 评论" },
+  cola:   { u: "colatour_tw", id: "DOxM_6YkfG4", d: "2025-09-19", stats: "404 赞 · 2 评论" },
+  bookie: { u: "bookie_diary", id: "DEy3D-yyNov", d: "2025-01-14", stats: "14 赞 · 9 评论" },
+  behj:   { u: "behj.0404", id: "C83tayEy-nz", d: "2024-07-01", stats: "1,846 赞 · 25 评论" },
+  peaful: { u: "peaful__", id: "DHk0TWnxcNl", d: "2025-03-24" },
+  mia:    { u: "miamia_a_", id: "C-hv_akSUvL", d: "2024-08-11" },
+  jc:     { u: "j.c__1110", id: "C9HcCYMyEVv", d: "2024-07-07", stats: "696 赞 · 11 评论" },
+  sandy:  { u: "sandy.s_000", id: "DSKpdZiEqNx", d: "2025-12-12", stats: "1,052 赞 · 10 评论" },
+  terri:  { u: "terrisecret", id: "C9e4n56yL0g", d: "2024-07-16", stats: "9 赞" },
+  daph:   { u: "daphneitravel", id: "DgozBtSExwG", d: "2026-12-07", stats: "74 赞 · 2 评论" },
+  dyn:    { u: "dynsletter", id: "DG-k7k2v3gs", d: "2025-03-09", stats: "90 赞 · 10 评论" },
+  ccc:    { u: "ccc_eat", id: "DKMGtfcPWHK", d: "2025-05-28", stats: "196 赞 · 5 评论" },
+  muck:   { u: "muckboeun", id: "C_0H8G6SHK2", d: "2024-09-12" },
+  teddy:  { u: "teddy_zip_", id: "DP6az_ZCJaa", d: "2025-10-17" },
+  ggam:   { u: "ggam_food", id: "DFZaFNKTMR9", d: "2025-01-28" },
+  house:  { u: "awesome.house168", id: "De3hi0dgR4c", d: "2026-10-23" },
+  ilju:   { u: "i.lju_tjaljagas", id: "DEwv6MWvVIh", d: "2025-01-13" },
+  suna:   { u: "jssuna33", id: "DWl_pDuD44h", d: "2026-04-01" },
+  bbbm:   { u: "bbbm_jg", id: "DFuhq1Vy4OP", d: "2025-02-06" },
+  ching:  { u: "ching_min07", id: "DQhL8rjkxmS", d: "2025-11-01" },
+  pico:   { u: "pico_pico_life", id: "DXIZqfcEtw1", d: "2026-04-14" },
+  hker:   { u: "hongkongerintaiwan", id: "DOwzVm-Eqyj", d: "2025-09-18" },
+  siaso:  { u: "siasopretty", id: "DQCIe4pEekR", d: "2025-10-20" },
+  linyi:  { u: "lin_yi_yi_lin", id: "C-nWxgmyg5I", d: "2024-08-13" },
+  flexy:  { u: "cafe.flex", id: "DXA4TKhCeNu", d: "2026-04-11" },
+  flexn:  { u: "cafe.flex", id: "DJftfWbTHTt", d: "2025-05-10" },
+  picch:  { u: "picchul_", id: "DAfImdkv2PY", d: "2024-09-28" },
+  lhsu:   { u: "lhsu31_", id: "C_euUanyNqP", d: "2024-09-03" },
+  yunny:  { u: "x.yunny.x", id: "DO3qVL7D6lJ", d: "2025-09-21" },
+  yunny2: { u: "x.yunny.x", id: "DGalnLvPGg3", d: "2025-02-23" },
+  solsol: { u: "solsol_food_matzip", id: "DBFyogqS9W9", d: "2024-10-13" },
+  wangwa: { u: "wangwa_1_", id: "DWoQ7ybE4lZ", d: "2026-04-02" },
+  kidney: { u: "kidneyspaghetti", id: "DDT2U4Kzc1S", d: "2024-12-08" },
+  ktaste: { u: "koreatasteco", id: "DdY7-rUE-Yv", d: "2026-09-17" },
+  debby:  { u: "debby603", id: "DWyTiBqE-k2", d: "2026-04-06" },
+  nyami:  { u: "nyamii__aa", id: "DZpmpuekatF", d: "2026-06-16" },
+  ala:    { u: "ala0_222", id: "DMr_mXXR21z", d: "2025-07-29" },
+  irene:  { u: "_irene33_", id: "C7omDomPxyB", d: "2024-05-31" },
+  jinsh:  { u: "jin_jin_life_", id: "DHXSuy_BMrE", d: "2025-03-18" },
+  shin:   { u: "shinsjourney", id: "DGxFBcKzPLO", d: "2025-03-03" },
+  dusty:  { u: "dustyckso", id: "DSZmAnkgeaM", d: "2025-12-18" },
+  film:   { u: "_filmingromance", id: "DHtJVaiyby4", d: "2025-03-27" },
+  pz:     { u: "pz._str", id: "DWAn3d4iS6N", d: "2026-03-17" },
+  hotple: { u: "seoulhotple", id: "Defq8dSkvVN", d: "2026-10-14" },
+  honey:  { u: "honeybadger_seoul", id: "DVGuEWmiUlT", d: "2026-02-23" },
+  dots:   { u: "dots_magazine", id: "DILDUaZSrBE", d: "2025-04-07" },
+  zero:   { u: "96127_", id: "DIJ0_JsS8U7", d: "2025-04-07" },
+  para:   { u: "paradise9319_", id: "DLC4CuyTcbL", d: "2025-06-18" },
+  pop:    { u: "popbee", id: "Daae4M_DYPt", d: "2026-07-05" },
+  meme:   { u: "mememall.co", id: "DINGWvMBCAe", d: "2025-04-08" },
+  haru:   { u: "haruharu_kindie", id: "DZpsa5TEofB", d: "2026-06-16" },
+  sguide: { u: "seoul__guide", id: "DT2JJm2AGqd", d: "2026-01-23" },
+  hama:   { u: "hamayucco", id: "DdyjXpaEzKc", d: "2026-09-27" },
+  artat:  { u: "art.archi.travel", id: "DeY9mg1D1ee", d: "2026-10-12" },
+  didi:   { u: "didi_wenjie_", id: "DUqcLrtiZhd", d: "2026-02-12" },
+  // 站长收藏的帖子（mine: 1）
+  m3il:   { u: "alysonlee.k", id: "DhfoeW6ktq8", d: "2026-12-28", stats: "166 赞", mine: 1 },
+  mstay:  { u: "purronly", id: "DherGa7H3Lm", d: "2026-12-28", stats: "8,912 赞", mine: 1 },
+  mdarak: { u: "joyce1ayoo", id: "DhfJZwFo0jd", d: "2026-12-28", stats: "643 赞", mine: 1 },
+  mpharm: { u: "ho_5wu", id: "DhfSeHmoFjy", d: "2026-12-28", stats: "487 赞", mine: 1 },
+  mask:   { u: "g1iiiinijae", id: "Dhe6dg0GtZ6", d: "2026-12-28", mine: 1 },
+  mhotel: { u: "zuzhajqkjzjxh", id: "Dhe430vjmH3", d: "2026-12-28", stats: "111 赞", mine: 1 },
+  mokdol: { u: "1yingtsai", id: "Dhe8t5Ymr1A", d: "2026-12-28", stats: "298 赞", mine: 1 },
+  msalt:  { u: "breeze99s", id: "DhgC1lgmRNv", d: "2026-12-29", stats: "12 赞", mine: 1 },
+  mtwo:   { u: "e6ngn_u", id: "Dhf1cHrH93s", d: "2026-12-28", stats: "7 赞", mine: 1 },
+  mhunt:  { u: "_angell._.ll", id: "Dhfx4S4I7A-", d: "2026-12-28", mine: 1 },
+  mism:   { u: "3a_an07", id: "DhfZNY3mOmC", d: "2026-12-28", stats: "338 赞", mine: 1 },
+  mcurry: { u: "oom_oiq77", id: "DhcnH4hmMHA", d: "2026-12-27", stats: "1,652 赞", mine: 1 },
+  mfilm:  { u: "mi2ove_", id: "DhZJroEn8TZ", d: "2026-12-26", stats: "859 赞", mine: 1 },
+  // 站长收藏的店对应的帖子
+  ziki:   { u: "ziki193217", id: "DhfVcLMo5sN", d: "2026-12-28", stats: "150 赞" },
+  hoshin: { u: "hoshinheart", id: "DhZt6z2IcH4", d: "2026-12-26", stats: "294 赞" },
+  heesung:{ u: "heesung.lee.129", id: "DVSz3eiEbwn", d: "2026-02-28", stats: "6 赞" },
+  artbox: { u: "linkkorea_tw", id: "DTT5mu-itPY", d: "2026-01-10", stats: "10 赞" },
+  yunny3: { u: "x.yunny.x", id: "DGvILV4vhjX", d: "2025-03-03", stats: "341 赞" },
+  yoonna: { u: "yoonnala879", id: "DShdOW2CVGo", d: "2025-12-21", stats: "5,520 赞" },
+  winnie: { u: "im.winnie1003", id: "DhVR6OloDIy", d: "2026-12-24", stats: "857 赞" },
+  gina:   { u: "ginalintw", id: "DTkkB-vk7pB", d: "2026-01-16", stats: "53 赞" },
+  hannn:  { u: "hannn_0211", id: "DctLTQXj1Fx", d: "2026-08-31", stats: "17 赞" },
+  seoyun: { u: "seoyun88804", id: "DgMYEMFH7Up", d: "2026-11-26", stats: "2 赞" },
+  lesami: { u: "lesamishonnetes", id: "DY4QRZXlGGz", d: "2026-05-28", stats: "13 赞" },
+  shian:  { u: "shian_shian_eat", id: "DhVeF6ao7bx", d: "2026-12-24", stats: "108 赞" },
+  icirsm: { u: "icirsm520", id: "DaFRAA3EoOP", d: "2026-06-27", stats: "36 赞" },
+  godlba: { u: "godlba24", id: "DeUKaZ0lNZe", d: "2026-10-10", stats: "41 赞" },
+  zpig:   { u: "zpig.942", id: "DbQIwWdmZD1", d: "2026-07-26", stats: "2,754 赞" },
+  lilfish:{ u: "littlefish6v6", id: "Db_Ka4bAd8M", d: "2026-08-14", stats: "3 赞" },
+  observe:{ u: "seoul_observe", id: "DEdmj8fy9bR", d: "2025-01-06", stats: "8 赞" },
+  eunni:  { u: "eunni_day", id: "Dhcjn67H6VW", d: "2026-12-27", stats: "352 赞" },
+  twt:    { u: "_twt727", id: "Dcl4jpxAZAP", d: "2026-08-29", stats: "20 赞" },
+  huange: { u: "huangemom.ragdoll", id: "DZ2drhkmsmZ", d: "2026-06-21", stats: "2 赞" },
+  janice: { u: "janice.0910", id: "DWosV5HkldV", d: "2026-04-03" },
+  badger: { u: "honeybadger_seoul", id: "C9m5tTXS05g", d: "2024-07-19", stats: "84 赞" },
+  yolo:   { u: "enjoylifestyle.yolo", id: "Dg2pvqwEUpH", d: "2026-12-12", stats: "144 赞" },
+  everyw: { u: "everywan_j", id: "DFXXrxgSpcp", d: "2025-01-28", stats: "38 赞" },
+  // 小红书（xhs 是笔记编号）
+  xjang:  { xhs: "6aea9ffe000000000402f44b", u: "Abandon", d: "2026-11-04", stats: "2,716 赞", mine: 1 },
+  xsam:   { xhs: "6ad973cc000000002b00c67d", u: "imnottofu：", d: "2026-11-03", stats: "628 赞", mine: 1 },
+  xbone:  { xhs: "6aabe9a7000000002802cbd6", u: "放羊休息日", d: "2026-09-17", stats: "563 赞", mine: 1 },
+  xsoup:  { xhs: "6a71e0c00000000005028dcd", u: "一盒在睡觉", d: "2026-08-04", stats: "321 赞", mine: 1 },
+  xbread: { xhs: "6aef6daa0000000016033f38", u: "淡淡脂渣", d: "2026-11-08", stats: "225 赞", mine: 1 },
+  xjojo:  { xhs: "6a57b187000000002201a51c", u: "罐装栗仁饼", d: "2026-07-16", stats: "744 赞", mine: 1 },
+  // 站长收藏的店对应的帖子
+  yotsba: { u: "yotsba_yuni", id: "DfT0mpxGWtX", d: "2026-11-04", stats: "63 赞" },
+  yang:   { u: "ccc_eat", id: "DNIl0YxvVwi", d: "2025-08-09" },
+  jdc:    { u: "jd.clinic.kr", id: "DNru7x_1MAK", d: "2025-08-23", stats: "62 赞" },
+  elsa:   { u: "elsashang", id: "DcJeUTrksRl", d: "2026-08-18", stats: "96 赞" },
+  mimi:   { u: "mimi___traveler", id: "DNipIchylb3", d: "2025-08-19" },
+  bose:   { u: "ccc_eat", id: "DCnA5p-zVuW", d: "2024-11-21", stats: "644 赞" },
+  guimea: { u: "guimea.pig", id: "Dfotgl4Dlzo", d: "2026-11-12", stats: "95 赞" },
+  suri:   { u: "y_mango_suri", id: "DfpIVk9mvBU", d: "2026-11-12", stats: "3 赞" },
+  robbu:  { u: "robbu___", id: "DWxO_JLk6Tl", d: "2026-04-06" },
+  ashley: { u: "siasopretty", id: "DVdhBuGkQ_8", d: "2026-03-04", stats: "27 赞" },
+  // 第三批
+  ruc:    { u: "ru_cheny", id: "DhhQIFzCKGb", d: "2026-12-29", stats: "58 赞", mine: 1 },
+  catu:   { u: "caturtlefood", id: "Dhgm9ybk6ls", d: "2026-12-29", stats: "90 赞", mine: 1 },
+  nijuly: { u: "ni.july_", id: "DhfdE1OEqOV", d: "2026-12-28", stats: "10 赞", mine: 1 },
+  josh:   { u: "josh11231989", id: "DhhBhM5ERXr", d: "2026-12-29", stats: "12 赞", mine: 1 },
+  nora:   { u: "atraincallednora", id: "DhhoOGUH0-Q", d: "2026-12-29", mine: 1 },
+  ghost:  { u: "ghost._.john", id: "DhhSIupExGk", d: "2026-12-29", mine: 1 },
+  barona: { u: "baronaya_", id: "DhfpRfkHxmz", d: "2026-12-28", stats: "32 赞", mine: 1 },
+  hinn:   { u: "hinn1e_e", id: "DheZ2injkqg", d: "2026-12-28", stats: "511 赞", mine: 1 },
+  qwer:   { u: "qwer1567289", id: "DhfW-ztHzXg", d: "2026-12-28", stats: "263 赞", mine: 1 },
+  shiny:  { u: "shinyuuynis", id: "DhdM4f-n2mK", d: "2026-12-27", stats: "764 赞", mine: 1 },
+  hsieh:  { u: "hsiehao.com.tw", id: "DhfzqxhD-cS", d: "2026-12-28", stats: "158 赞", mine: 1 },
+  aliaza: { u: "aliaza.life", id: "DhfbR4Tj1YO", d: "2026-12-28", stats: "14 赞", mine: 1 },
+  bagel:  { u: "_0_3_a", id: "Dhg7lcGiXVB", d: "2026-12-29", stats: "143 赞", mine: 1 },
+  hug:    { u: "hug_themoon", id: "DhfNPpqDzSb", d: "2026-12-28", stats: "7 赞", mine: 1 },
+  lanbao: { u: "lanbao8823", id: "DhcY2EbEbrA", d: "2026-12-27", stats: "265 赞", mine: 1 },
+  dong:   { u: "d_o_ng003", id: "Dhf6ViVoyfR", d: "2026-12-29", stats: "277 赞", mine: 1 },
+  today:  { u: "todayoutside_", id: "DhfPX2fFZQ_", d: "2026-12-28", stats: "80 赞", mine: 1 },
+  syt:    { u: "syt.328", id: "DhfjSm_k4Z1", d: "2026-12-28", stats: "8 赞", mine: 1 },
+  jieyi:  { u: "jieyi_1122", id: "DhhgFnlI68r", d: "2026-12-29", stats: "64 赞", mine: 1 },
+  rool20: { u: "roolez553", id: "Dhf-eHhGEqy", d: "2026-12-29", stats: "665 赞", mine: 1 },
+  // 人生四格
+  khcl:   { u: "khclene", id: "DSSx1-5AV8o", d: "2025-12-15", stats: "196 赞" },
+  ngai:   { u: "ngaika_010", id: "DgLxB1-knEw", d: "2026-11-25", stats: "2,729 赞" },
+  isab:   { u: "isabella_lau", id: "DasRmH9jROW", d: "2026-07-12", stats: "348 赞" },
+  yanyu:  { u: "yanyu0208", id: "DPEKP0vj0j6", d: "2025-09-26", stats: "6 赞" },
+  ogana:  { u: "oganacell.clinickr", id: "DhIILhfknoR", d: "2026-12-19", stats: "73 赞" },
+  sreb:   { u: "sreborn_kr", id: "DhMc04rkesz", d: "2026-12-21", stats: "3 赞" },
+};
+
+// t: 可信度 3 高 / 2 中 / 1 低；tax: yes 已确认 / listed 有登记 / ask 未确认；approx: 坐标只到街道；a: 地区，不写就按坐标自动判断（见 app.js）
+const PLACES = [
+  // 吃饭
+  { c: "food", zh: "鸡汤故事 一只鸡 新村店", ko: "유닭스토리 닭한마리 신촌점", addr: "서울 서대문구 연세로4길 7 1층", azh: "首尔市西大门区延世路4街7号 1层", lat: 37.5570828, lng: 126.9373815, r: 4.8, n: 1840, rec: ["一只鸡 닭한마리"], hours: "营业到 21:50", note: "新村站旁，冷天吃热汤锅很合适。", t: 3, why: ["帖子讨论热烈，有 45 条留言", "Google 近两千条评价，分数一致"], p: ["dak"] },
+  { c: "food", zh: "新村面片汤", ko: "신촌수제비", addr: "서울 서대문구 신촌로 87-8", azh: "首尔市西大门区新村路87-8号", lat: 37.5558683, lng: 126.9363364, r: 4.3, n: 860, rec: ["面片汤 수제비 ₩5,000", "紫菜包饭 김밥 ₩2,000", "刀削面 칼국수"], hours: "周一至周六 10:40–20:30，周日休", note: "便宜的老店，环境比较旧，介意整洁度的话要有心理准备。价格来自帖子。", t: 3, why: ["作者注明自费（내돈내산）", "写了具体价格，也有人提到缺点", "Google 评价 860 条"], p: ["suje"] },
+  { c: "food", zh: "延禧紫菜包饭 总店", ko: "연희김밥 본점", addr: "서울 서대문구 연희로11가길 2", azh: "首尔市西大门区延禧路11Ga街2号", lat: 37.5680268, lng: 126.9293759, r: 4.2, n: 284, rec: ["紫菜包饭 김밥"], note: "帖主特别强调要去延禧洞总店。适合买了边走边吃。", t: 3, why: ["当地人的短评", "留言者自述买过多次"], p: ["gimbap"] },
+  { c: "food", zh: "李太祖脊骨土豆汤", ko: "이대조뼈다귀", addr: "서울 마포구 동교로 196", azh: "首尔市麻浦区东桥路196号", lat: 37.5574756, lng: 126.9229951, r: 3.9, n: 1191, rec: ["脊骨土豆汤 감자탕", "脊骨醒酒汤 뼈해장국"], hours: "营业到 22:30", note: "同帖有人更推荐延南的另一家，口味看个人。", t: 2, why: ["出自高互动帖", "Google 只有 3.9 分，意见有分歧"], p: ["dak"] },
+  { c: "food", zh: "给钱的男人（济州猪烤肉）", ko: "돈주는남자", addr: "서울 마포구 잔다리로6길 34-9", azh: "首尔市麻浦区Jandari路6街34-9号", lat: 37.551957, lng: 126.9211049, r: null, rec: ["济州猪肉烤肉"], hours: "营业到 24:00", note: "没查到 Google 评分，去之前在地图上再看一眼。", t: 2, why: ["有留言说每次去首尔都会吃", "缺少评分佐证"], p: ["dak"] },
+  { c: "food", zh: "潭山 锅焖猪肋排", ko: "담산 신촌본점", addr: "서울 서대문구 연세로5다길 5 1층", azh: "首尔市西大门区延世路5Da街5号 1层", lat: 37.5562208, lng: 126.9350879, r: 4.5, n: 417, rec: ["铜盆辣炖猪肋排 양푼등갈비찜 ₩15,000", "荞麦煎饼（附送）", "蓟菜饭 곤드레밥"], hours: "11:00–22:00，15:00–17:00 休息（帖子）", note: "偏辣，常要排队。价格来自 2024 年的帖子。", t: 2, why: ["亲身吃过，菜和价格写得具体", "通篇只夸没有缺点，像美食博主口吻", "Google 417 条评价佐证"], p: ["muck"] },
+  { c: "food", zh: "麻辣狐狸 冷麻辣拌面", ko: "마라여우 신촌본점", addr: "서울 서대문구 연세로5가길 16 2층", azh: "首尔市西大门区延世路5Ga街16号 2层", lat: 37.557407, lng: 126.9358945, r: 4.9, n: 26, rec: ["麻辣拌面 마라비빔면 ₩11,800", "麻酱麻辣烫 ₩12,300", "小笼包", "孜然肉"], hours: "11:30–22:00，平日 15:30–17:00 休息（帖子）", note: "搬到新村不久，Google 评价还不多。", t: 3, why: ["作者说去过十次以上，认得搬家前的旧店", "点单和价格都很具体"], p: ["teddy"] },
+  { c: "food", zh: "大田醒酒汤（其实是炭烤鸡肉串）", ko: "대전해장국전문", addr: "서울 마포구 고산7길 25", azh: "首尔市麻浦区高山7街25号", lat: 37.5556265, lng: 126.9404983, r: 4.2, n: 122, rec: ["炭烤鸡肉串 닭꼬치", "豆芽汤（点两人份以上附送）"], note: "店名是醒酒汤，现在只卖串。帖主等了两个半小时，早点去。", t: 3, why: ["写明了等位时间和店的来历", "Google 122 条评价"], p: ["ggam"] },
+  { c: "food", zh: "豚寿百 猪肉汤饭 弘大店", ko: "돈수백 홍대직영점", addr: "서울 마포구 홍익로6길 74", azh: "首尔市麻浦区弘益路6街74号", lat: 37.5569464, lng: 126.925267, r: 4.2, n: 1736, rec: ["猪肉汤饭 돼지국밥 约 ₩10,000", "辣炒猪肉", "饺子"], hours: "24 小时（帖子）", note: "连锁店。半夜到弘大也有热汤喝。", t: 3, why: ["两位作者各自推荐，一位吃了很多年", "其中一位是民宿账号，另一位是个人", "Google 一千七百多条评价"], p: ["house", "ilju"] },
+  { c: "food", zh: "Bali Moon 巴厘岛菜", ko: "발리문", addr: "서울 마포구 성미산로 185 2층", azh: "首尔市麻浦区城美山路185号 2层", lat: 37.563347, lng: 126.9261013, r: 4.4, n: 230, rec: ["印尼炒面 미고랭", "仁当鸡 치킨른당", "巴厘虾咖喱"], note: "逛完延禧洞走过来吃晚饭正好。", t: 3, why: ["作者连着去了两次", "明确写了该点哪三样"], p: ["mia"] },
+  { c: "food", zh: "Scene 一人主厨意面", ko: "씬(scene)", addr: "서울 마포구 동교로51길 117-3", azh: "首尔市麻浦区东桥路51街117-3号", lat: 37.5662721, lng: 126.9205545, r: 5.0, n: 6, rec: ["蘑菇粗管面", "凤尾鱼蒜油意面"], note: "评价只有 6 条，分数参考意义不大。店小，一个人去也自在。", t: 2, why: ["亲身吃过，口味写得细", "标签很多，互动少，评价样本小"], p: ["suna"] },
+  { c: "food", zh: "新村野生马 鱼糕小酒馆", ko: "야생마 신촌", addr: "서울 서대문구 연세로7길 30 1층", azh: "首尔市西大门区延世路7街30号 1层", lat: 37.5577985, lng: 126.9351971, r: null, rec: ["水煮年糕串 물떡", "鱼糕 어묵", "猪肉串"], hours: "17:00–21:00（帖子）", note: "冬天的热汤小摊味道，在新村。", t: 2, why: ["作者说每次到附近都会去", "互动很少，没查到 Google 评分"], p: ["bbbm"] },
+  { c: "food", a: "望远", zh: "棒槌手工刀削面 望远市场", ko: "홍두깨손칼국수", addr: "서울 마포구 망원로8길 29 1층", azh: "首尔市麻浦区望远路8街29号 1层", lat: 37.5561838, lng: 126.9062886, r: 4.2, n: 391, rec: ["手工刀削面 손칼국수"], note: "一人要点一碗，分量很大。", t: 3, why: ["两位作者各自提到", "写了“限一人一碗”这种只有去过才知道的事"], p: ["hker", "linyi"] },
+  { c: "food", zh: "无垢屋 参鸡白饭", ko: "무구옥", addr: "서울 종로구 율곡로1길 7", azh: "首尔市钟路区栗谷路1街7号（韩屋）", lat: 37.5780839, lng: 126.9808543, approx: 1, r: 4.4, n: 409, rec: ["参鸡白饭套餐", "辣拌鱿鱼鸡肉"], hours: "11:30–15:00、17:30–21:00（帖子）", note: "一人要点一份套餐。", t: 2, why: ["地址、时间、点单规则齐全", "清单帖，没写个人感受"], p: ["ching", "aliaza"] },
+  { c: "food", zh: "朝朝刀削面 圣水店", ko: "조조칼국수 성수점", addr: "서울 성동구 성수일로8길 55 1층", azh: "首尔市城东区圣水一路8街55号 1层", lat: 37.5452059, lng: 127.0568125, r: 4.4, n: 537, rec: ["海鲜刀削面 해물칼국수", "葱饼"], note: "汤很鲜，带一点微辣，可以请店家做不辣的。手工面泡久会软，趁热吃。最近有人排了很久，觉得一般。", t: 3, why: ["亲身吃过，口感写得具体", "留言有好有坏", "Google 537 条评价"], p: ["xjojo", "pico"] },
+  { c: "food", zh: "3日韩牛汤饭", ko: "3일한우국밥", addr: "서울 마포구 양화로 120 1층", azh: "首尔市麻浦区杨花路120号 1层", lat: 37.5539117, lng: 126.9203819, r: 4.3, n: 99, rec: ["牛肉豆腐汤", "韩牛汤饭 한우국밥", "加一份牛肉（留言推荐）"], hours: "24 小时（网上资料）", note: "在弘大入口站 9 号口附近。有英文、日文、中文菜单。", t: 3, why: ["作者亲身吃过，留言有人每次都去", "作者在留言里确认了位置"], p: ["m3il"] },
+  { c: "food", zh: "圣水阁楼", ko: "성수다락", addr: "서울 성동구 뚝섬로9길 20 2층", azh: "首尔市城东区纛岛路9街20号 2层", lat: 37.5386204, lng: 127.0568745, approx: 1, r: 4.8, n: 2864, rec: ["蟹肉焗饭 risotto", "蛋包饭 다락오므라이스", "贤在套餐（两人吃不完）"], hours: "11:30–21:15（网上资料）", note: "帖主排了十几分钟，排队时能先看菜单。门是一幅画，不好找。有留言说吃到后面会腻，套餐里有生洋葱碎。", t: 3, why: ["亲身吃过，分量、排队、缺点都写了", "留言有不同意见", "Google 近三千条评价"], p: ["mdarak"] },
+  { c: "food", zh: "Hotel De GGOODD 延南意面", ko: "오뗄드꾸뜨", addr: "서울 마포구 동교로46길 7 101호", azh: "首尔市麻浦区东桥路46街7号 101室（1.5层）", lat: 37.5627185, lng: 126.9253633, r: 4.7, n: 467, rec: ["帖主说左上角那盘意面必点", "鸡蛋料理", "蜂蜜培根玫瑰酱意面（网上说的招牌）"], hours: "11:00–20:00，19:00 最后点单（店家资料）", note: "菜名帖主没写，要看原帖照片认。", t: 3, why: ["亲身吃过，本来没抱期待", "Threads 上另一位作者也推荐同一家"], p: ["mhotel", "catu"] },
+  { c: "food", zh: "小猪存钱筒 玉石烤肉", ko: "수정옥돌생소금구이", addr: "서울 마포구 동교로23길 21 1층", azh: "首尔市麻浦区东桥路23街21号 1层", lat: 37.5583295, lng: 126.9189509, approx: 1, r: 4.1, n: 1367, rec: ["牛肋条", "牛胸肉", "五花肉", "猪颈肉", "大酱汤"], note: "已搬到新址，旧攻略写的谐和广场路146-1号是老地址。帖主两人点四种肉不到 ₩70,000。多是四人桌，一个人去不太方便，吃完衣服会有烤肉味。", t: 2, why: ["帖主写了点单和总价，也回答了缺点", "Threads 上近期有好几篇文案很像的推荐，可能有店家推广，所以没给高"], p: ["mokdol"] },
+  { c: "food", zh: "孔陵一只鸡 新村", ko: "공릉닭한마리", addr: "서울 서대문구 연세로2다길 54", azh: "首尔市西大门区延世路2Da街54号", lat: 37.5572898, lng: 126.9411684, r: 4.2, n: 1802, rec: ["一只鸡 닭한마리", "一定要加面条"], hours: "营业到 22:00", note: "新村一带的老牌一只鸡。", t: 3, why: ["帖主说是首尔四天最好吃的两顿之一", "Google 一千八百多条评价"], p: ["mtwo", "today"] },
+  { c: "food", zh: "MegaPork 手撕猪肉与意面", ko: "메가포크", addr: "서울 서대문구 명물길 49 2층", azh: "首尔市西大门区名物街49号 2层", lat: 37.5588962, lng: 126.9389084, r: 4.9, n: 11, rec: ["烟熏手撕猪肉 풀드포크", "意面", "披萨"], hours: "11:30–22:00，中间可能休息", note: "帖主给了满分 5 星。Google 评价只有 11 条。", t: 3, why: ["帖主给五家店逐一打分，有高有低，不是一味夸", "只打分，没写点了什么"], p: ["mhunt"] },
+  { c: "food", zh: "人形町食堂 弘大店", ko: "닝교초식당 홍대점", addr: "서울 마포구 어울마당로 127 2층", azh: "首尔市麻浦区谐和广场路127号 2–3层", lat: 37.5558781, lng: 126.9240338, r: 4.9, n: 1226, rec: ["日式定食", "三文鱼盖饭 사케동"], note: "帖主给 4 星。帖子没写分店，这里按弘大店查。推荐菜来自网上评价。", t: 3, why: ["帖主给五家店逐一打分，有高有低", "Google 一千两百多条评价"], p: ["mhunt"] },
+  { c: "food", zh: "SanSan 烤鸡 新村总店", ko: "산산바베큐치킨 신촌본점", addr: "서울 서대문구 연세로7안길 34-7 1층", azh: "首尔市西大门区延世路7An街34-7号 1层", lat: 37.5584529, lng: 126.9348647, r: 4.8, n: 25, rec: ["烟熏烤鸡", "奶油紫苏、罗勒青阳椒等酱料"], hours: "营业到 23:30", note: "帖主给 4 星。帖子没写分店，这里列的是新村总店。也有小红书作者说鸡胸柴、土豆软，觉得不好吃。", t: 3, why: ["帖主给五家店逐一打分，有高有低", "只打分，没写点了什么"], p: ["mhunt", "xjang"] },
+  { c: "food", zh: "粥最棒 鲍鱼内脏粥 明洞店", ko: "죽이최고야 명동점", addr: "서울 중구 명동2길 54 2층", azh: "首尔市中区明洞2街54号 2层", lat: 37.5609392, lng: 126.9831488, r: 4.6, n: 110, rec: ["鲍鱼内脏粥 전복내장죽"], hours: "7:30–19:00", note: "帖主给 3 星。帖子没写分店，另一家在益善洞（4.3 分，97 条）。适合当早餐。", t: 3, why: ["帖主给五家店逐一打分，这家只给了中等", "帖子把店名写错一个字，已按正确店名核实"], p: ["mhunt"] },
+  { dud: 1, c: "food", zh: "Yomiudon 乌冬煎饺 延南店", ko: "요미우돈교자 연남점", addr: "서울 마포구 동교로 244-1 1층", azh: "首尔市麻浦区东桥路244-1号 1层", lat: 37.5617692, lng: 126.9244908, r: 4.4, n: 102, rec: ["宽面乌冬 넓적우동", "煎饺 고기교자"], hours: "11:00–21:00（网上资料）", note: "帖主只给了 2 星，不算推荐。Google 评价比帖主高，去不去看你。", t: 3, why: ["帖主给五家店逐一打分，敢给低分", "推荐菜来自 Google 评价，不是帖主说的"], p: ["mhunt"] },
+  { c: "food", saved: 1, zh: "curriginal 汤咖喱", ko: "커리지널", addr: "서울 마포구 잔다리로7안길 3 1층", azh: "首尔市麻浦区Jandari路7An街3号 1层", lat: 37.5529228, lng: 126.9173101, r: 4.2, n: 34, rec: ["炸鸡腿汤咖喱", "炸西兰花", "叉烧汤咖喱"], hours: "营业到 20:30", note: "门是个小木门，不好找。人均约 ₩17,000，一个人也能吃。", t: 3, why: ["帖主没写店名，后来转发了写明店名的帖子", "另一位作者也亲身吃过，说像回到小樽", "多位留言者吃过，有人去了三次"], p: ["mcurry", "ziki"] },
+  { c: "food", saved: 1, zh: "很有主见 奶油炖牛排骨 新村总店", ko: "소신이쏘 신촌본점", addr: "서울 서대문구 연세로5가길 19 1층", azh: "首尔市西大门区延世路5Ga街19号 1层", lat: 37.5572951, lng: 126.9362937, approx: 1, r: 4.2, n: 500, rec: ["奶油炖牛排骨 크림소갈비찜", "辣炖牛排骨 매운소갈비찜"], hours: "12:00–22:10，15:00–17:00 休息，21:10 最后点单（帖子）", note: "两人份约 ₩33,000（2025 年的帖子）。常排队，11:50 到门口比较快。奶油口味也偏辣。有留言说一个人也能吃。", t: 3, why: ["写了价格、分量和点什么", "高赞那篇的作者是老板同学，已当作有关系的推荐看待", "留言有好有坏，有人觉得太辣或普通"], p: ["yunny3", "yoonna"] },
+  { c: "food", saved: 1, zh: "炸猪排的哥哥 弘大店", ko: "돈까스튀기는형 홍대점", addr: "서울 마포구 동교로 182-3 2층", azh: "首尔市麻浦区东桥路182-3号 2层", lat: 37.5565891, lng: 126.9220139, approx: 1, r: 4.9, n: 129, rec: ["起司炸猪排定食", "综合炸猪排定食（里脊、腰内、鱼排）"], hours: "营业到 21:00", note: "弘大入口站 1 号口走约 3 分钟。2024 年的博客说周日休息，周日去先查一下。", t: 2, why: ["一位作者亲身吃过，但没写店名，对应关系是推测的", "网上有标明赞助的视频，Threads 上也有带推广标签的帖子"], p: ["winnie", "gina"] },
+  { c: "food", saved: 1, zh: "高峰堂 芝士排骨 弘大店", ko: "고봉당 홍대점", addr: "서울 마포구 어울마당로 132-1 지하1층", azh: "首尔市麻浦区谐和广场路132-1号 地下1层", lat: 37.5558155, lng: 126.9247757, r: 5.0, n: 104, rec: ["辣芝士排骨 ₩19,000", "拉丝糯米糕 ₩13,000", "起司炒饭 ₩5,000"], hours: "12:00–23:00（帖子）", more: [{ zh: "论岘站店", ko: "고봉당 논현역점", addr: "서울 강남구 학동로2길 50 1층" }], note: "可以选辣度，不接受预约。", t: 3, why: ["有人说是首尔四天最好吃的两顿之一，吃的是论岘店", "一位作者亲身吃过，只写了一句", "另一篇价格写得全，但像介绍稿"], p: ["mtwo", "hannn", "seoyun"] },
+  { c: "food", saved: 1, zh: "一大碗布帐马车 弘大店", ko: "한사발포차 홍대점", addr: "서울 마포구 와우산로 76 1층", azh: "首尔市麻浦区卧牛山路76号 1层", lat: 37.5511491, lng: 126.9235453, r: 4.7, n: 7, rec: ["鸡蛋吐司", "辣炖鸡 닭볶음탕", "鸡蛋卷"], hours: "17:00–次日 2:00（网上资料）", note: "连锁小酒馆，晚上才开。有人觉得太辣，但吐司好吃。Google 评价只有 7 条。", t: 2, why: ["高赞帖写的是延南店（东桥路259号），不是这家分店", "另一位作者写了太辣这个缺点，没说是哪家分店"], p: ["zpig", "lilfish"] },
+  { c: "food", saved: 1, a: "延南洞", zh: "柴火烤鸡 장작집 延南总店", ko: "장작집 연남본점", addr: "서울 마포구 월드컵북로6길 19", azh: "首尔市麻浦区世界杯北路6街19号", lat: 37.5582628, lng: 126.9196185, r: 4.6, n: 355, rec: ["玫瑰奶油烤鸡", "锅巴烤鸡 누룽지통닭", "芝士烤鸡"], hours: "营业到 24:00", note: "橡木火慢烤，鸡胸也不柴。不用预约。", t: 3, why: ["作者拿它和另一家烤鸡直接对比，好坏都写了", "很多留言者吃过，Google 355 条评价"], p: ["xjang"] },
+  { c: "food", saved: 1, a: "新村·梨大", zh: "清进洞醒酒汤 新村店", ko: "청진동해장국 신촌점", addr: "서울 마포구 신촌로12가길 34 1층", azh: "首尔市麻浦区新村路12Ga街34号 1层", lat: 37.5553393, lng: 126.9343569, r: 3.9, n: 334, rec: ["牛肚牛血汤饭 양선지해장국", "脊骨汤", "血肠汤饭", "牛骨汤"], hours: "24 小时", note: "2026 年 9 月搬到这里，新村站 8 号口附近、星巴克旁的巷子。Google 可能还显示旧地址，按这个门牌走。大多不到 ₩10,000，一个人也能吃。", t: 3, why: ["四种汤都比较过，也说了血肠汤肥肉多", "新地址来自店家公告"], p: ["xsoup"] },
+  { c: "food", saved: 1, zh: "金德厚 脊骨刀削面 弘大店", ko: "김덕후의뼈구이감자탕 홍대직영점", addr: "서울 마포구 와우산로29길 24 1층", azh: "首尔市麻浦区卧牛山路29街24号 1层", lat: 37.5551976, lng: 126.9286886, r: 4.8, n: 16, rec: ["脊骨刀削面 约 ₩10,000", "烤脊骨 뼈구이", "土豆脊骨汤"], hours: "营业到 23:00", note: "搬过家，这是现在的位置。一个人也能吃，辣度 1 不辣。有留言说被重复收费，付完看一眼金额。", t: 3, why: ["作者隔一年又找回去吃", "留言里有好评，也有收费的抱怨"], p: ["xbone"] },
+  { c: "food", saved: 1, a: "东大门", zh: "三代奶奶炒年糕 新堂洞", ko: "삼대할먼네 본점", addr: "서울 중구 퇴계로76길 50", azh: "首尔市中区退溪路76街50号", lat: 37.5632373, lng: 127.0147874, r: 3.7, n: 269, rec: ["汤汁辣鸡爪 국물닭발", "炒年糕", "加拉面"], hours: "24 小时", note: "在新堂洞炒年糕街，新堂站走约 5 分钟。自助机上有一人份，怕辣可以请店家少辣。", t: 3, why: ["写清楚了点什么、辣不辣", "Google 只有 3.7 分，意见有分歧"], p: ["xsam"] },
+  { c: "food", saved: 1, zh: "伽阳刀削面 蘑菇辣汤", ko: "가양칼국수버섯매운탕", addr: "서울 영등포구 국제금융로 86 롯데캐슬아이비 지하1층", azh: "首尔市永登浦区国际金融路86号 乐天城堡Ivy 地下1层", lat: 37.5201294, lng: 126.9319103, r: 4.3, n: 1461, rec: ["蘑菇辣汤 버섯매운탕 约 ₩15,000", "刀削面", "最后的炒饭", "加一份牛肉"], hours: "11:30–21:30，20:30 最后点单", note: "蘑菇、水芹、刀削面和炒饭都能续。从旁边大楼搬到了这里。吃完可以走去汝矣岛汉江公园。", t: 3, why: ["在附近上班的人常吃，也说了容易吃撑", "Google 一千四百多条评价"], p: ["yotsba"] },
+  { c: "food", saved: 1, zh: "襄阳家 韩牛 狎鸥亭店", ko: "양양집 압구정점", addr: "서울 강남구 압구정로30길 17 1층", azh: "首尔市江南区狎鸥亭路30街17号 1层", lat: 37.526336, lng: 127.0295844, r: 4.6, n: 66, rec: ["炖牛排骨", "韩牛牛血醒酒汤", "生拌牛肉拌饭"], hours: "平日 7:00–22:30，周末 7:00–22:00（帖子）", note: "狎鸥亭站 3 号口附近，平日也常客满。早上就开。", t: 3, why: ["亲身吃过，写了口感", "Threads 上还有别的作者推荐同一家"], p: ["yang"] },
+  { c: "food", saved: 1, zh: "Mongvely 牛肉吃到饱 明洞2号店", ko: "몽블리 명동2호점", addr: "서울 중구 명동3길 44 2층", azh: "首尔市中区明洞3街44号 2层", lat: 37.5639565, lng: 126.9833604, r: 4.9, n: 1061, rec: ["牛肉与黑猪肉吃到饱", "加点牛小肠"], hours: "营业到次日 2:00", note: "人均约 ₩30,000–40,000。乙支路入口站 5 号口附近。", t: 2, why: ["帖子是诊所账号的清单，写的是 1 号店", "Google 一千多条评价"], p: ["jdc"] },
+  { c: "food", saved: 1, zh: "荒谬的生肉 弘大店", ko: "엉터리생고기 홍대점", addr: "서울 마포구 어울마당로 118 2층", azh: "首尔市麻浦区谐和广场路118号 2层", lat: 37.5550748, lng: 126.9233504, r: 4.2, n: 1045, rec: ["五花肉吃到饱 约 ₩17,900", "猪颈肉", "大酱汤"], hours: "11:00–23:00，22:00 最后点单", note: "便宜的烤肉吃到饱。也有人说味道不如从前。", t: 2, why: ["一篇写的是盐仓店，不是这家", "另一篇在问是不是变难吃了", "Google 一千多条评价"], p: ["elsa", "mimi"] },
+  { c: "food", saved: 1, zh: "宝承会馆 汤饭", ko: "보승회관 종각역점", addr: "서울 종로구 종로 70 1층", azh: "首尔市钟路区钟路70号 1层", lat: 37.569912, lng: 126.985144, r: 4.0, n: 69, rec: ["血肠汤饭 순대국밥", "白切肉汤饭 수육국밥", "内脏汤饭"], hours: "24 小时", note: "2026 年 3 月搬到这里。平板点餐有中文，一个人吃也自在。", more: [{ zh: "诚信女大店，Google 只有 3.2 分", ko: "보승회관 성신여대역점", addr: "서울 성북구 동소문로20길 29" }], t: 2, why: ["帖主去的是弘大一带的分店", "多位留言者推荐这个牌子"], p: ["bose"] },
+  { c: "food", saved: 1, zh: "太祖土豆汤", ko: "태조감자국", addr: "서울 성북구 보문로34길 43 1층", azh: "首尔市城北区普门路34街43号 1层", lat: 37.590814, lng: 127.0176949, r: 4.2, n: 1002, rec: ["土豆脊骨汤 감자탕", "最后的炒饭"], hours: "10:10–23:00（网上资料）", note: "1958 年开到现在的老店，在敦岩市场旁，诚信女大入口站附近。", t: 3, why: ["一位作者列首尔脊骨汤名单，写明不是广告", "另一位作者说好吃又实惠", "Google 一千多条评价"], p: ["guimea", "suri"] },
+  { c: "food", saved: 1, zh: "Ashley Queens 自助餐 江南站店", ko: "애슐리퀸즈 강남역점", addr: "서울 강남구 강남대로 324", azh: "首尔市江南区江南大路324号", lat: 37.4922239, lng: 127.0308331, r: 3.7, n: 38, rec: ["当季草莓甜点", "炸鸡", "寿司"], hours: "11:00–21:00", note: "平日午餐 ₩19,900，晚餐 ₩25,900，周末 ₩27,900，限时 100 分钟。离江南站要走约 15 分钟。连锁店，首尔有很多分店。", t: 2, why: ["作者亲自去吃过，但没写是哪家分店", "价格来自网上资料"], p: ["ashley"] },
+  { c: "food", saved: 1, zh: "Heavy Steak 铁板牛排 江南站店", ko: "헤비스테이크 강남역점", addr: "서울 강남구 테헤란로4길 32 1층 103호", azh: "首尔市江南区德黑兰路4街32号 1层103室", lat: 37.4963007, lng: 127.0301605, r: 4.7, n: 790, rec: ["芝士王牛排", "基本款牛排 ₩9,900 起", "加菠萝"], hours: "11:00–21:00，20:30 最后点单", note: "江南站 3、4 号口走约 5 分钟，一个人也能吃。", t: 2, why: ["帖子只有优点，像推广口吻", "Google 790 条评价"], p: ["robbu"] },
+  // 站长笔记和帖子
+  { c: "food", saved: 1, zh: "宇宙家烤肉 弘大总店", ko: "우주집 홍대본점", addr: "서울 마포구 양화로16길 15 1층 102호", azh: "首尔市麻浦区杨花路16街15号 1层102室", lat: 37.5533907, lng: 126.9206057, r: 5.0, n: 711, rec: ["烤牛肉", "明太鱼盐蘸肉"], hours: "营业到 23:40", note: "站长笔记：物美价廉。", t: 0, why: ["来自站长的吃过清单", "Google 711 条评价"], p: [] },
+  { c: "food", saved: 1, zh: "井之家 Woomuljip 弘大店", ko: "우물집 홍대", addr: "서울 마포구 와우산로29마길 8", azh: "首尔市麻浦区卧牛山路29Ma街8号", lat: 37.5557514, lng: 126.9266472, r: 4.8, n: 627, rec: ["韩牛牛胸肉火锅", "石锅饭"], hours: "11:30–21:30，15:00–17:00 休息（网上资料）", note: "站长笔记：环境很好，适合约会，不爱汤饭的人未必喜欢。", t: 0, why: ["来自站长的吃过清单", "Google 627 条评价"], p: [] },
+  { c: "food", saved: 1, zh: "Onryang 西餐 首尔林", ko: "온량", addr: "서울 성동구 서울숲4길 26-10 1층", azh: "首尔市城东区首尔林4街26-10号 1层", lat: 37.5469488, lng: 127.0434182, r: 4.4, n: 430, rec: ["意面", "烩饭"], hours: "营业到 21:00", note: "站长笔记：很香很够味，同去的朋友觉得腻，适合口味重的人。", t: 0, why: ["来自站长的吃过清单", "Google 430 条评价"], p: [] },
+  { c: "food", saved: 1, zh: "炸牛排 Jeong 狎鸥亭罗德奥店", ko: "규카츠정 압구정로데오점", addr: "서울 강남구 도산대로49길 34 지하1층", azh: "首尔市江南区岛山大路49街34号 地下1层", lat: 37.5251458, lng: 127.0371911, r: 4.6, n: 41, rec: ["炸牛排套餐"], hours: "11:00–21:00，15:00–17:00 休息（网上资料）", note: "站长笔记：牛肉很嫩，但没吃饱，胃口大的要多点一份。", t: 0, why: ["来自站长的吃过清单", "Google 41 条评价"], p: [] },
+  { c: "food", zh: "回想 厚切鰤鱼", ko: "회상", addr: "서울 영등포구 도림로133길 3 1층", azh: "首尔市永登浦区道林路133街3号 1层", lat: 37.5133558, lng: 126.8942533, approx: 1, r: 4.6, n: 16, rec: ["熟成大鰤鱼 방어 约 ₩79,000", "配香油、辣酱和白菜"], hours: "周二至周四、周日 16:00–次日 1:00，周五周六到 2:00，周一休（网上资料）", note: "鰤鱼只有冬天有，大约到 2 月。要排队，隔壁就是 Cambag 拍照亭。", t: 3, why: ["吃过很多家的人说这家最惊艳", "也说了价格有点贵"], p: ["shiny", "qwer"] },
+  { c: "food", zh: "风川鳗鱼 延南店", ko: "풍천장어 연남점", addr: "서울 마포구 동교로27길 39 1층", azh: "首尔市麻浦区东桥路27街39号 1层", lat: 37.5596188, lng: 126.9215765, r: 4.6, n: 2478, rec: ["炭烤鳗鱼 两尾 ₩68,000"], hours: "11:30–22:20，15:30–16:30 休息", note: "店员帮烤，两人两尾刚好。先在门口登记人数。", t: 3, why: ["八天行程里排第一", "Google 两千多条评价"], p: ["aliaza"] },
+  { c: "food", zh: "KOKO BUTT 无骨炸鸡", ko: "닭궁뎅이 본점", addr: "서울 종로구 북촌로 31-22", azh: "首尔市钟路区北村路31-22号", lat: 37.5797, lng: 126.9853, approx: 1, r: 4.9, n: 118, rec: ["酱油加甜辣双拼 ₩24,000", "炸鸡紫菜包饭"], hours: "11:00–22:00", note: "两人点一份双拼就够。登记后别走远，过号要重排。", t: 3, why: ["写了等位、价格和分量", "Google 118 条评价"], p: ["aliaza"] },
+  { c: "food", zh: "草原 牛舌烤肉 南营", ko: "초원 용산점", addr: "서울 용산구 한강대로80길 7", azh: "首尔市龙山区汉江大路80街7号", lat: 37.5432381, lng: 126.9739609, approx: 1, r: 4.7, n: 815, rec: ["牛舌", "韩牛"], hours: "营业到 23:00", note: "淑大入口站 6 号口附近，常有中国客人。人均约 ₩30,000–90,000。", t: 2, why: ["首尔本地人推荐，但自己不吃牛舌", "Google 815 条评价"], p: ["hug"] },
+  { c: "food", zh: "俺的拉面 仁寺洞店", ko: "오레노라멘 인사점", addr: "서울 종로구 율곡로 49-4 1층", azh: "首尔市钟路区栗谷路49-4号 1层", lat: 37.5764717, lng: 126.9847985, approx: 1, r: 4.7, n: 1283, rec: ["拉面", "吃完面加饭"], hours: "营业到 21:00", note: "安国站附近，饭点可能要等。", t: 3, why: ["作者吃到想哭，留言也有人说好吃", "Google 一千多条评价"], p: ["lanbao"] },
+  { c: "food", zh: "SOLSOT 釜饭 延南店", ko: "솔솥 연남점", addr: "서울 마포구 동교로38길 35", azh: "首尔市麻浦区东桥路38街35号", lat: 37.5613569, lng: 126.9258126, r: 4.1, n: 418, rec: ["牛排釜饭", "炸虾", "油淋鸡"], hours: "11:30–21:00", note: "有很多分店，帖子没写去的是哪家，这里列延南店。", t: 3, why: ["去过很多次，比较过几种口味"], p: ["barona"] },
+  { c: "food", zh: "Kkirokkiro 平价炭火烤肉", ko: "끼로끼로", addr: "서울 마포구 신촌로16길 16", azh: "首尔市麻浦区新村路16街16号", lat: 37.5550333, lng: 126.9345725, a: "新村·梨大", r: 4.3, n: 412, rec: ["牛肋条", "蒸蛋", "冷面"], hours: "营业到 24:00", note: "帖主每次来首尔至少吃三次。小菜普通，大酱汤不好喝。", t: 3, why: ["多次回访，优缺点都写了", "Google 412 条评价"], p: ["ghost"] },
+  { c: "food", zh: "Hongs 辣炒小章鱼 弘大总店", ko: "홍스쭈꾸미 홍대본점", addr: "서울 마포구 어울마당로 146", azh: "首尔市麻浦区谐和广场路146号", lat: 37.5562643, lng: 126.9262793, r: null, rn: "Google 正在清理这家店的可疑高分，暂时没有分数", rec: ["小章鱼配五花肉", "炒饭"], hours: "11:30–次日 2:00", note: "可以选辣度。人多要排队。", t: 2, why: ["一位作者亲身吃过，只写了一句", "另一篇是带购物链接的清单"], p: ["hinn", "rool20"] },
+  { c: "food", zh: "善良烤牛肠 新村", ko: "착한곱창", addr: "서울 서대문구 연세로9길 19 1층", azh: "首尔市西大门区延世路9街19号 1层", lat: 37.558382, lng: 126.9356832, r: 4.7, n: 40, rec: ["生拌牛肉 육회", "烤牛肠拼盘"], hours: "16:00–次日 1:00，周日休（网上资料）", note: "帖主说生拌牛肉超级好吃，牛肠吃多了会腻。", t: 3, why: ["亲身吃过，优缺点都说了"], p: ["hinn"] },
+  { c: "food", zh: "阿里溪谷 韩式酒馆", ko: "아리계곡 강남점", addr: "서울 강남구 테헤란로1길 28-14", azh: "首尔市江南区德黑兰路1街28-14号", lat: 37.5003682, lng: 127.0285295, r: 5.0, n: 380, rec: ["鸡肉火锅 约 ₩22,900", "鸡肉煎饼"], hours: "营业到次日 1:00", note: "江南站 11 号口走几分钟。", t: 2, why: ["亲身吃过，说超级好吃，没写点了什么", "Google 380 条评价"], p: ["nora"] },
+  { c: "food", zh: "新义州糯米血肠 猪肉汤饭", ko: "신의주찹쌀순대 청담", addr: "서울 강남구 영동대로 725", azh: "首尔市江南区永东大路725号", lat: 37.5224783, lng: 127.0551558, r: 3.9, n: 1393, rec: ["猪肉汤饭", "糯米血肠"], hours: "24 小时", note: "汤饭里料很足，不用再单点。帖子只说去的是江南那间，这里列的是评价最多的清潭店。", more: [{ zh: "江南站店，Google 3.2 分", ko: "신의주찹쌀순대 강남역점", addr: "서울 서초구 서초대로77길 13 지하1층" }], t: 3, why: ["亲身吃过，给了点单建议", "分店没有写明"], p: ["dong"] },
+
+  // 咖啡
+  { c: "cafe", zh: "Oats Coffee 延南", ko: "오츠커피 연남", addr: "서울 마포구 성미산로29길 29-8 1층", azh: "首尔市麻浦区城美山路29街29-8号 1层", lat: 37.5654656, lng: 126.9219397, approx: 1, r: 4.4, n: 415, rec: ["云朵维也纳咖啡", "司康"], note: "帖主建议先喝底下的黑咖啡，再挖奶霜一起吃。", t: 3, why: ["喝法和口感写得很具体", "没有推广链接", "Google 评价 415 条"], p: ["oats", "rool20"] },
+  { c: "cafe", zh: "Brady's Coffee 泳池咖啡馆", ko: "브래디스 커피", addr: "서울 마포구 성미산로23안길 23", azh: "首尔市麻浦区城美山路23An街23号", lat: 37.5656659, lng: 126.9209191, approx: 1, r: 4.8, n: 40, rec: ["盐面包", "水果气泡饮"], hours: "帖子写 11:00–19:00", note: "楼上有水池座位，好拍照。", t: 3, why: ["两位作者各自去过", "点单内容具体"], p: ["raven", "zl"] },
+  { c: "cafe", zh: "申李道家（韩屋风咖啡）", ko: "신이도가", addr: "서울 마포구 잔다리로 20-12", azh: "首尔市麻浦区Jandari路20-12号", lat: 37.5514157, lng: 126.9209058, r: null, rec: ["帖子没有写明招牌"], hours: "营业到 23:30", note: "晚上也能去。没查到 Google 评分。", t: 2, why: ["帖主说回访多次", "只有一位作者推荐，缺评分"], p: ["zl"] },
+  { c: "cafe", zh: "Manufact Coffee 延禧总店", ko: "매뉴팩트커피 연희본점", addr: "서울 서대문구 연희로11길 29", azh: "首尔市西大门区延禧路11街29号", lat: 37.5670566, lng: 126.9305368, approx: 1, r: 4.5, n: 185, rec: ["自家烘焙咖啡"], note: "店小，常满座，可能要并桌。", t: 3, why: ["写到了拥挤、并桌等缺点", "评分与帖子一致"], p: ["fatty"] },
+  { c: "cafe", zh: "REET COUNTER", ko: "릿 카운터", addr: "서울 서대문구 연희로11길 71", azh: "首尔市西大门区延禧路11街71号", lat: 37.5681786, lng: 126.9294208, approx: 1, r: 3.7, n: 7, rec: ["鸡肉汉堡", "鹰嘴豆泥"], hours: "周三至周日 09:00–18:00，周一二休", note: "评价只有 7 条，分数参考意义不大。早午餐可以试。", t: 2, why: ["亲身体验，附近常客", "样本太少，互动也少"], p: ["reet"] },
+  { c: "cafe", zh: "延禧 Espresso Bar", ko: "연희에스프레소바", addr: "서울 서대문구 연희로11가길 39 1층", azh: "首尔市西大门区延禧路11Ga街39号 1层", lat: 37.5667429, lng: 126.9280902, r: 4.1, n: 47, rec: ["意式浓缩", "水果三明治"], note: "水果三明治比咖啡还出名。", t: 3, why: ["中韩两位作者各自推荐", "没有推广链接"], p: ["fatty", "flexy"] },
+  { c: "cafe", zh: "Lookback Coffee", ko: "룩백커피", addr: "서울 서대문구 연희로11길 41 1층", azh: "首尔市西大门区延禧路11街41号 1层", lat: 37.5678, lng: 126.93, approx: 1, r: 4.8, n: 16, rec: ["手冲与意式咖啡"], note: "安静的小店。Google 评价还少。", t: 2, why: ["咖啡账号的五选清单", "每家只写一句话"], p: ["flexy"] },
+  { c: "cafe", zh: "Coffee Libre 延南店", ko: "커피 리브레 연남점", addr: "서울 마포구 성미산로32길 20-5", azh: "首尔市麻浦区城美山路32街20-5号", lat: 37.5634054, lng: 126.9237267, approx: 1, r: 4.4, n: 457, rec: ["精品咖啡", "咖啡豆"], note: "帖子说它连年拿 Blue Ribbon（韩国餐饮指南）。", t: 2, why: ["咖啡账号的五选清单", "Google 457 条评价佐证"], p: ["flexn"] },
+  { c: "cafe", zh: "东京书房 日式咖啡馆", ko: "동경책방", addr: "서울 서대문구 연희맛로 7-29 지하1층", azh: "首尔市西大门区延禧味路7-29号 地下1层", lat: 37.5663754, lng: 126.928009, r: 4.0, n: 7, rec: ["磅蛋糕", "抹茶", "巨峰葡萄饮品"], hours: "11:00–22:00（帖子）", note: "名字叫书房，其实是咖啡馆，气氛安静。", t: 2, why: ["实地探店，菜单具体", "探店账号口吻，评价只有 7 条"], p: ["picch"] },
+  { c: "cafe", zh: "Cafe Onion 安国（韩屋）", ko: "어니언 안국점", addr: "서울 종로구 계동길 5", azh: "首尔市钟路区桂洞街5号", lat: 37.5776302, lng: 126.9865835, r: 4.2, n: 4827, rec: ["糖霜山面包 팡도르", "草莓牛奶", "巧克力拿铁"], hours: "平日 7:00–22:00（帖子）", note: "帖主平日 7:10 到，好位置已经被坐走，8 点多外面开始排队。", t: 3, why: ["写了到店时间、花费和排队情况", "也说了司康偏干这样的缺点"], p: ["lhsu", "today"] },
+  { c: "cafe", zh: "Newmix Coffee 圣水", ko: "뉴믹스 성수점", addr: "서울 성동구 연무장3길 3", azh: "首尔市城东区演武场3街3号", lat: 37.5439763, lng: 127.051266, r: 4.8, n: 104, rec: ["烤米味速溶咖啡", "香蕉牛奶味", "圣水限定抹茶拿铁"], hours: "营业到 20:00", note: "速溶咖啡很轻，适合当伴手礼。另一位作者说安国北村店可以试喝。", t: 3, why: ["作者去过两次，给口味排了名", "另一位作者也推荐这个牌子"], p: ["yunny", "ching"] },
+  { c: "cafe", a: "江陵（首尔以外）", zh: "Stay Interview 江陵海景咖啡", ko: "스테이인터뷰 강릉", addr: "강원 강릉시 강동면 율곡로 1458", azh: "江原道江陵市江东面栗谷路1458号", lat: 37.6918304, lng: 129.0325076, approx: 1, r: 4.2, n: 510, rn: "同址住宿与咖啡店合计的评分", rec: ["芝士蛋糕", "看海"], hours: "10:00–18:30 最后点单（店家资料）", note: "不在首尔，在东海岸的正东津附近，要专门排一天。先坐火车到正东津站，再打车。帖主说江陵的公交很颠，冬天海风大，要戴口罩。", t: 3, why: ["帖主刚去过，留言里讲了交通和天气的缺点", "多位留言者也去过，有人嫌太偏"], p: ["mstay"] },
+  { c: "cafe", saved: 1, a: "建大", zh: "Odee Coffee House", ko: "오드커피하우스", addr: "서울 광진구 아차산로40길 16 1층", azh: "首尔市广津区峨嵯山路40街16号 1层", lat: 37.5368909, lng: 127.0782486, r: 4.0, n: 1, rec: ["手冲咖啡 ₩7,000–10,000", "拿铁 ₩5,000", "法式吐司"], hours: "11:00–19:30，19:00 最后点单（店家资料）", note: "有一只亲人的店猫。逛完圣水坐两站到建大。休息日资料不一，有的写周日，有的写周四，去前看店家 Instagram。Google 只有 1 条评价。", t: 2, why: ["帖主亲自去过，留言里回答得很自然", "帖子没写店名，按店猫和位置对应"], p: ["shian"] },
+  { c: "cafe", saved: 1, zh: "四时四分", ko: "네시사분", addr: "서울 마포구 성미산로 190-8", azh: "首尔市麻浦区城美山路190-8号", lat: 37.5627439, lng: 126.9258897, r: 4.6, n: 83, rec: ["草莓华夫饼（冬天正当季）", "当季水果蛋糕"], hours: "13:00 开门，营业到 21:00", note: "常要排队，有人 12:36 到门口排到第一组。", t: 3, why: ["两位作者各自去过，都提到要排队", "Google 83 条评价"], p: ["eunni", "twt"] },
+  { c: "cafe", saved: 1, zh: "日记咖啡馆 ilgi", ko: "일기", addr: "서울 마포구 성미산로29안길 18 101호", azh: "首尔市麻浦区城美山路29An街18号 101室", lat: 37.5651787, lng: 126.9232283, r: 4.7, n: 15, rec: ["胡椒法式吐司（上面是薯泥奶油）", "浓汤配盐奶油吐司", "香草拿铁"], hours: "周一至周四 12:00–18:00，17:20 最后点单（2026 年 4 月博客）", note: "同一篇博客说周五、周六是预约制，去前看店家 Instagram @ilgi_timeslip。有中文菜单，一个人去也自在，现点现做要等二十多分钟。", t: 3, why: ["两位作者相隔近两年各自推荐，细节具体", "Google 评价只有 15 条"], p: ["yolo", "everyw"] },
+  { c: "cafe", zh: "Anthracite 延禧店", ko: "앤트러사이트 연희점", addr: "서울 서대문구 연희로 135", azh: "首尔市西大门区延禧路135号", lat: 37.5693, lng: 126.9329, approx: 1, r: 4.1, n: 593, rec: ["手冲咖啡", "二楼靠窗位"], hours: "营业到 22:00", note: "二楼宽敞留白多，适合看书和工作。", t: 3, why: ["作者连逛十五家咖啡馆，写了空间感受"], p: ["josh", "rool20"] },
+  { c: "cafe", zh: "aanzee 龙山", ko: "안지", addr: "서울 용산구 한강대로15길 19-24", azh: "首尔市龙山区汉江大路15街19-24号", lat: 37.5261891, lng: 126.9638321, approx: 1, r: 4.4, n: 68, rec: ["芝士蛋糕", "咖啡"], hours: "11:30–22:30（帖子）", note: "龙理团路的白色系咖啡馆。", t: 2, why: ["帖子写了时间和地址，没写味道"], p: ["nijuly"] },
+  { c: "cafe", zh: "Aufglet 汉南", ko: "아우프글렛 한남", addr: "서울 용산구 이태원로54가길 20 1층", azh: "首尔市龙山区梨泰院路54Ga街20号 1层", lat: 37.5370464, lng: 127.0016648, approx: 1, r: 4.0, n: 91, rec: ["可颂华夫饼", "咖啡"], hours: "营业到 20:30", note: "逛汉南洞时可以坐一会儿。", t: 2, why: ["亲身去过，只写了地址"], p: ["nora"] },
+  { c: "cafe", zh: "Pacino Espresso Bar 新沙", ko: "파치노 에스프레소바", addr: "서울 강남구 강남대로162길 37 1층", azh: "首尔市江南区江南大路162街37号 1层", lat: 37.5208615, lng: 127.0213706, r: 4.6, n: 83, rec: ["意式浓缩"], hours: "营业到 21:30", note: "林荫道附近，适合站着喝一杯。", t: 2, why: ["亲身去过，只写了地址"], p: ["nora"] },
+  { c: "cafe", zh: "Ahua 河边咖啡馆", ko: "아후아", addr: "서울 동대문구 천호대로7길 15", azh: "首尔市东大门区千户大路7街15号", lat: 37.5747055, lng: 127.0276965, a: "东大门", r: 4.7, n: 3, rec: ["早午餐", "咖啡"], hours: "12:00–21:00（店家资料）", note: "新设洞站附近，窗外是城北川。", t: 2, why: ["亲身吃过，几位留言者也说好吃", "没写菜名"], p: ["jieyi"] },
+  { c: "cafe", saved: 1, zh: "白茶房 芒果冰茶", ko: "빽다방 홍대극동방송국점", addr: "서울 마포구 와우산로13길 2", azh: "首尔市麻浦区卧牛山路13街2号", lat: 37.5499660, lng: 126.9228138, approx: 1, r: 4.0, n: 4, rec: ["芒果冰茶"], hours: "营业到 22:00", note: "白钟元的平价连锁，满街都有，看到哪家买哪家。", t: 0, why: ["来自站长的喝过清单"], p: [] },
+
+  // 甜品
+  { c: "sweet", zh: "Jo & Dawson 法式吐司", ko: "조앤도슨", addr: "서울 마포구 동교로41길 31", azh: "首尔市麻浦区东桥路41街31号", lat: 37.5636449, lng: 126.9231993, r: 4.5, n: 213, rec: ["法式吐司"], note: "多篇帖子都提到，热门时段可能排队。", t: 3, why: ["两篇不同作者的帖子都推荐", "Google 评价 213 条"], p: ["dak", "lazy"] },
+  { c: "sweet", zh: "TRIBE 舒芙蕾 弘大店", ko: "트라이브 홍대", addr: "서울 마포구 어울마당로 100-12", azh: "首尔市麻浦区谐和广场路100-12号", lat: 37.5535123, lng: 126.9224817, r: 4.5, n: 108, rec: ["汉拿山橘子舒芙蕾", "汉拿山抹茶舒芙蕾"], hours: "10:00–22:00（帖子写 11:00 开门）", note: "舒芙蕾现做，要等 20–30 分钟。", t: 2, why: ["其中一篇是“留言+1”引流帖", "另一篇是个人推荐，评分可佐证"], p: ["nelly", "jin"] },
+  { c: "sweet", zh: "mhc Lounge 大布丁", ko: "목화씨라운지", addr: "서울 마포구 동교로51길 91 1층", azh: "首尔市麻浦区东桥路51街91号 1层", lat: 37.5659371, lng: 126.9232052, approx: 1, r: 4.3, n: 100, rec: ["招牌大布丁", "巧克力冰淇淋布丁"], note: "旧帖的地址不同，这里用 Google 现在的地址。", t: 2, why: ["来源是“留言+1”引流帖", "店和评分都真实存在"], p: ["jin"] },
+  { c: "sweet", zh: "延禧洞菊花面包", ko: "연희동국화빵", addr: "서울 서대문구 연희맛로 17-21 1층", azh: "首尔市西大门区延禧味路17-21号 1层", lat: 37.5666316, lng: 126.9288066, r: 4.8, n: 19, rec: ["苹果肉桂", "花生酱", "艾草", "抹茶"], hours: "营业到 19:00", note: "口味每周更换，正好是冬天的街头点心。", t: 3, why: ["亲身吃过，口味描述具体", "两位作者各自推荐"], p: ["taste", "bibi"] },
+  { c: "sweet", zh: "彼得潘1978 老面包房", ko: "피터팬1978", addr: "서울 서대문구 증가로 10", azh: "首尔市西大门区Jeungga路10号", lat: 37.5693747, lng: 126.931657, r: 4.3, n: 850, rec: ["宝宝屁股面包 아기궁뎅이빵"], note: "延禧洞的老牌面包店。", t: 2, why: ["帖子只是一句留言", "靠 850 条 Google 评价佐证"], p: ["ssooy"] },
+  { c: "sweet", saved: 2, zh: "KORIKO CAFÉ（吉卜力主题）", ko: "코리코카페", addr: "서울 마포구 성미산로 165-7", azh: "首尔市麻浦区城美山路165-7号", lat: 37.5634582, lng: 126.9216429, approx: 1, r: 4.9, n: 2363, rec: ["吉吉马克杯挞", "造型蛋糕", "吉卜力周边"], hours: "10:00–19:00，18:30 最后点单（帖子）", note: "价格偏高，拍照位多。", t: 3, why: ["写了价格偏高这个缺点", "Google 两千多条评价"], p: ["solsol"] },
+  { c: "sweet", a: "延南洞", zh: "万东制果 蒜香奶油面包", ko: "만동제과 연남점", addr: "서울 서대문구 연희로 32", azh: "首尔市西大门区延禧路32号", lat: 37.5615446, lng: 126.9271464, r: 4.8, n: 1324, rec: ["蒜香奶油面包 마늘바게트"], note: "帖主一次买了三条带上飞机。", t: 3, why: ["自己查了去买的，还和济州的店作了比较", "Google 一千三百多条评价"], p: ["debby"] },
+  { c: "sweet", zh: "17℃ 巧克力专门店", ko: "17도씨", addr: "서울 마포구 양화로19길 22-16 1층", azh: "首尔市麻浦区杨花路19街22-16号 1层", lat: 37.5581643, lng: 126.9241134, approx: 1, r: 4.4, n: 153, rec: ["特浓巧克力饮 ₩9,000", "巧克力刨冰 ₩25,000"], hours: "营业到 21:00", note: "冬天喝热巧克力正合适。", t: 2, why: ["自称常客，价格具体", "互动少，全是优点"], p: ["nyami"] },
+  { c: "sweet", zh: "Neil Gelato", ko: "neil gelato 닐젤라또", addr: "서울 서대문구 연희맛로 17-7 101호", azh: "首尔市西大门区延禧味路17-7号 101室", lat: 37.5667, lng: 126.9291, approx: 1, r: 4.6, n: 10, rec: ["意式冰淇淋"], note: "延禧洞的冰淇淋店很密，可以和 Cold Recipe 一起逛。", t: 2, why: ["四选清单，没有写口味", "评价只有 10 条"], p: ["ktaste"] },
+  { c: "sweet", zh: "Cold Recipe 冰淇淋", ko: "콜드레시피", addr: "서울 서대문구 연희로11라길 2 1층", azh: "首尔市西大门区延禧路11Ra街2号 1层", lat: 37.5680214, lng: 126.9296711, r: 4.4, n: 40, rec: ["意式冰淇淋"], note: "就在延禧紫菜包饭附近。", t: 2, why: ["四选清单，没有写口味", "Google 40 条评价"], p: ["ktaste"] },
+  { c: "sweet", a: "望远", zh: "勋勋糖饼", ko: "훈훈호떡", addr: "서울 마포구 포은로6길 25", azh: "首尔市麻浦区圃隐路6街25号", lat: 37.5559759, lng: 126.906341, r: 4.5, n: 227, rec: ["芝士粉糖饼", "坚果糖饼", "原味糖饼 호떡"], hours: "11:30–20:30，周一休（帖子）", note: "在望远市场里，三位作者都点名芝士口味。", t: 3, why: ["三位作者各自推荐同一个口味", "Google 227 条评价"], p: ["siaso", "hker", "linyi"] },
+  { c: "sweet", zh: "Artist Bakery 盐可颂", ko: "아티스트베이커리 안국", addr: "서울 종로구 율곡로 45 1층", azh: "首尔市钟路区栗谷路45号 1层", lat: 37.5763072, lng: 126.9843495, r: 4.3, n: 1232, rec: ["鲜奶油盐面包", "芝士土豆盐可颂", "青葱奶酪贝果", "肉桂盐可颂"], hours: "7:30–20:00（帖子）", note: "人很多，建议一早去拿号。汝矣岛现代百货地下1层也有，当时不用排队。", t: 3, why: ["亲身吃过，点名了喜欢的口味", "另一位作者也推荐"], p: ["wangwa", "ching", "msalt"] },
+  { c: "sweet", saved: 1, zh: "伦敦贝果博物馆", ko: "런던베이글뮤지엄 안국", addr: "서울 종로구 북촌로4길 20", azh: "首尔市钟路区北村路4街20号", lat: 37.5792526, lng: 126.9859384, approx: 1, r: 4.1, n: 2526, rec: ["葱香奶酪贝果", "蜂蜜芝士贝果", "辣番茄罗勒贝果", "青葱椒盐贝果", "蓝莓贝果", "黑巧克力贝果"], hours: "8:00–18:00（帖子）", note: "名气大、要排队。也有人说“真的还好”（见万东制果那篇），时间紧可以跳过。", more: [{ zh: "汝矣岛店，在现代百货地下 1 层", ko: "런던베이글뮤지엄 여의도", addr: "서울 영등포구 여의대로 108" }], t: 2, why: ["清单帖，点单具体", "别的作者有不同意见"], p: ["ching", "today", "rool20"] },
+  { c: "sweet", zh: "Jaiso 水果年糕", ko: "자이소 안국", addr: "서울 종로구 북촌로 10", azh: "首尔市钟路区北村路10号", lat: 37.5787951, lng: 126.9845824, r: 4.9, n: 1018, rec: ["水果夹心年糕 과일떡"], hours: "10:00–17:00（帖子）", note: "比日式大福更有嚼劲，带一点咸。窗边有几个座位。", t: 3, why: ["路过随意进的店，口感写得很细", "Google 一千多条评价"], p: ["kidney"] },
+  { c: "sweet", zh: "Standard Bread 圣水", ko: "스탠다드브레드 성수", addr: "서울 성동구 성수이로18길 37", azh: "首尔市城东区圣水二路18街37号", lat: 37.5419098, lng: 127.0598974, approx: 1, r: null, rec: ["铁锅烤布蕾法式吐司", "蒜香奶油吐司"], hours: "营业到 21:00", note: "帖主吃的是江南店，圣水是同品牌分店。没查到 Google 评分。", t: 2, why: ["亲身吃过，但不是这家分店"], p: ["yunny2"] },
+  { c: "sweet", saved: 1, zh: "Les Amis Honnêtes 首尔林店", ko: "레자미오네뜨 서울숲점", addr: "서울 성동구 서울숲2길 44-13 지하1층", azh: "首尔市城东区首尔林2街44-13号 地下1层", lat: 37.5461078, lng: 127.0432794, r: 5.0, n: 245, rec: ["草莓奶油可颂鲷鱼烧", "柠檬奶油可颂鲷鱼烧", "贝果三明治"], hours: "10:00–20:00", note: "2026 年 5 月新开的店，从首尔林站走过去。", t: 1, why: ["只找到店家自己的开店公告，没有顾客帖子", "Google 245 条评价，店本身评价很好"], p: ["lesami"] },
+  { c: "sweet", saved: 1, zh: "延南洞手工麻薯", ko: "연남동 수제모찌", addr: "서울 마포구 동교로 230 1층", azh: "首尔市麻浦区东桥路230号 1层", lat: 37.5603663, lng: 126.9244465, r: 4.2, n: 5, rec: ["草莓麻薯", "青提麻薯", "凤梨麻薯 ₩4,200"], hours: "11:00–21:00，卖完提早关（网上资料）", note: "只能外带。有博主给凤梨口味打 6 分（满分 10 分）。", t: 0, why: ["没找到 Threads 帖子", "Google 评价只有 5 条"], p: [] },
+  { c: "sweet", saved: 1, a: "望远", zh: "Ugly Bakery 望远", ko: "어글리베이커리", addr: "서울 마포구 월드컵로13길 73 1층", azh: "首尔市麻浦区世界杯路13街73号 1层", lat: 37.5550353, lng: 126.906061, r: 4.0, n: 502, rec: ["南瓜奶酪酸包", "抹茶奶油包"], hours: "12:00–21:00，周一周二休（网上资料）", note: "平日下午五点半去不用排队，但选择少一些。黄芝士猛犸包很腻，建议分着吃。帖主说不支持微信和支付宝。", t: 3, why: ["逐个打分，难吃的也写了", "Google 502 条评价"], p: ["xbread", "rool20"] },
+  { dud: 1, c: "sweet", saved: 1, a: "望远", zh: "tongtong 邻家胖胖 望远店", ko: "이웃집통통이 망원점", addr: "서울 마포구 월드컵로13길 79 1층 101호", azh: "首尔市麻浦区世界杯路13街79号 1层101室", lat: 37.554979, lng: 126.9057939, r: 4.9, n: 13, rec: ["牛奶糯米面包", "蓝莓酸奶糯米面包"], hours: "11:00–20:00，周一周二休（网上资料）", note: "就在 Ugly Bakery 旁边。帖主只给了 1 到 2 星，说迪拜巧克力包太甜，不算推荐。推荐菜来自网上评价。", t: 3, why: ["帖主逐个打分，敢给低分", "Google 只有 13 条评价"], p: ["xbread"] },
+  { c: "sweet", saved: 1, zh: "Churro 101 弘大店", ko: "츄로101 홍대본점", addr: "서울 마포구 어울마당로 128 1층", azh: "首尔市麻浦区谐和广场路128号 1层", lat: 37.5557231, lng: 126.9243105, r: 4.1, n: 290, rec: ["现炸吉事果", "蘸热巧克力"], hours: "营业到 22:00", note: "站长笔记：蛮好吃，可以尝鲜，吃多会腻。", t: 0, why: ["来自站长的吃过清单", "Google 290 条评价"], p: [] },
+  { c: "sweet", saved: 1, zh: "韩贞仙 水果糯米糕 圣水", ko: "한정선 성수점", addr: "서울 성동구 연무장길 43-1 1층", azh: "首尔市城东区演武场街43-1号 1层", lat: 37.5428665, lng: 127.0541934, r: 4.2, n: 412, rec: ["猕猴桃蓝莓酸奶糯米糕", "草莓糯米糕"], hours: "10:30–22:00", note: "站长笔记：当天就要吃完，放到第二天水果会出水。", t: 2, why: ["站长吃过", "也出现在一篇美食清单里"], p: ["today"] },
+  { c: "sweet", saved: 1, zh: "Fresh Bread Factory 盐面包", ko: "갓구운빵공장 Fresh Bread Factory", addr: "서울 중구 명동9길 13", azh: "首尔市中区明洞9街13号", lat: 37.5645568, lng: 126.9847528, r: 4.9, n: 33, rec: ["盐面包"], note: "站长笔记：比自然岛的好吃。明洞还有另一家，评价更多。", t: 0, why: ["来自站长的吃过清单"], p: [] },
+  { dud: 1, c: "sweet", saved: 1, zh: "自然岛盐面包 圣水", ko: "자연도소금빵 성수", addr: "서울 성동구 연무장길 56-1", azh: "首尔市城东区演武场街56-1号", lat: 37.5424, lng: 127.0554, approx: 1, r: 4.3, n: 1059, rec: ["盐面包"], hours: "营业到 22:00", note: "站长笔记：很油很咸。名气大，好奇再去。", t: 0, why: ["来自站长的吃过清单", "Google 一千多条评价"], p: [] },
+  { c: "sweet", a: "望远", zh: "BEEKEND 法式吐司 望远", ko: "비캔드", addr: "서울 마포구 망원로10길 11-12", azh: "首尔市麻浦区望远路10街11-12号", lat: 37.5572259, lng: 126.9073816, r: null, rec: ["雪人法式吐司 ₩15,900（冬季限定）", "法式吐司早午餐 ₩16,300"], hours: "平日 10:00–18:00，周末 10:00–21:00（店家资料）", note: "望远站 2 号口附近。座位在二楼，端饮料上楼小心。搬过家，旧地址在圃隐路。", t: 3, why: ["亲身吃过，写了价格和小插曲"], p: ["syt"] },
+  { c: "sweet", zh: "Local Villa Bagel 梨泰院", ko: "로컬빌라베이글", addr: "서울 용산구 이태원로 158 1층", azh: "首尔市龙山区梨泰院路158号 1层", lat: 37.5342, lng: 126.9915, approx: 1, r: 4.7, n: 143, rec: ["贝果", "熏牛肉贝果三明治"], hours: "8:00–18:30", note: "梨泰院站 4 号口附近。帖子只写了梨泰院站旁的贝果店，没写店名，这家是按位置推断的。", t: 2, why: ["亲身吃过，但店名未经帖主确认", "Google 143 条评价"], p: ["bagel"] },
+
+  // 购物
+  { c: "shop", s: "潮牌集合", zh: "MUSINSA 弘大", ko: "무신사 스토어 홍대", addr: "서울 마포구 양화로 164", azh: "首尔市麻浦区杨花路164号", lat: 37.5565154, lng: 126.9240228, r: 4.7, n: 853, rec: ["韩国潮牌", "帽子包袋", "Standard 店的基础款"], hours: "营业到 23:00", tax: "part", note: "几家店都在弘大入口站附近。Standard 店可以店内即时退税，记得带护照原件，其他店先问店员。", more: [{ zh: "MUSINSA Standard，基础款，可即时退税", ko: "무신사 스탠다드 홍대", addr: "서울 마포구 양화로 144" }, { zh: "MUSINSA Kicks，三层球鞋", ko: "무신사 킥스 홍대", addr: "서울 마포구 홍익로 29" }], t: 1, why: ["帖子末尾带网卡推广链接", "没有亲身体验细节", "店本身评分高，可以去"], p: ["rool", "wow"] },
+  { c: "shop", s: "平价女装", zh: "LOOF 弘大店", ko: "루프 홍대점", addr: "서울 마포구 홍익로3길 20 지하1층", azh: "首尔市麻浦区弘益路3街20号 地下1层", lat: 37.5535048, lng: 126.9216864, r: 4.9, n: 658, rec: ["成套穿搭", "包包配饰"], hours: "营业到 23:00", tax: "ask", note: "店里用人偶搭好整套，不会搭配也好买。", t: 2, why: ["“小编”账号，偏宣传口吻", "Google 658 条评价支持"], p: ["kitto"] },
+  { c: "shop", s: "美妆护肤", zh: "Olive Young 弘大 Town", ko: "올리브영 홍대타운", addr: "서울 마포구 홍익로6길 57", azh: "首尔市麻浦区弘益路6街57号", lat: 37.5566011, lng: 126.9243786, r: 4.3, n: 241, rec: ["面膜", "防晒", "彩妆"], hours: "营业到 23:00", tax: "yes", note: "店内即时退税，要出示护照原件。", t: 1, why: ["发帖的是 WOWPASS 官方账号，属于商业内容", "连锁大店，品质风险低"], p: ["wow"] },
+  { c: "shop", s: "文创杂货", zh: "object 西桥店", ko: "오브젝트 서교점", addr: "서울 마포구 와우산로35길 13", azh: "首尔市麻浦区卧牛山路35街13号", lat: 37.5562142, lng: 126.9290302, approx: 1, r: 4.3, n: 581, rec: ["插画周边", "文具", "小礼物", "thamoslee 小猫头"], hours: "11:00–21:00", tax: "listed", note: "旅游资料列为退税店，是否当场退要问店员。小猫头有人买了 ₩90,000 和 ₩120,000 的。", t: 2, why: ["来源有旅行社账号，商业成分较重", "另有清单帖提到，581 条评价佐证"], p: ["ruc", "cola", "lazy"] },
+  { c: "shop", s: "KPOP 专辑周边", zh: "WITHMUU 弘大 AK& 店", ko: "위드뮤 홍대AK&점", addr: "서울 마포구 양화로 188 AK플라자 2층", azh: "首尔市麻浦区杨花路188号 AK PLAZA 2层", lat: 37.55792, lng: 126.926135, r: 4.2, n: 127, rec: ["专辑", "应援棒", "官方周边与特典"], hours: "营业到 22:00", tax: "ask", note: "帖主比较过五家店，这家价格属中等，周边多。", t: 3, why: ["实地比较五家店的价格和数量", "说明了比价方法的局限"], p: ["behj"] },
+  { c: "shop", s: "文具手帐", zh: "Made by 延南（6层文具店）", ko: "메이드바이 연남", addr: "서울 마포구 동교로 271", azh: "首尔市麻浦区东桥路271号", lat: 37.563, lng: 126.9262, approx: 1, r: 4.5, n: 8, rec: ["创作者贴纸", "明信片", "手帐用品"], hours: "12:00–22:00", tax: "ask", note: "帖主估计有约 300 个创作者品牌；空间窄，人多时难逛。", more: [{ zh: "弘大店，一层，更宽敞", ko: "메이드바이 홍대", addr: "서울 마포구 연희로 11" }], t: 3, why: ["实地比较两家分店", "优缺点都写了"], p: ["bookie"] },
+  { c: "shop", s: "球鞋", zh: "adidas 弘大旗舰店", ko: "아디다스 홍대 브랜드 센터", addr: "서울 마포구 양화로 148 1-3층", azh: "首尔市麻浦区杨花路148号 1至3层", lat: 37.5554, lng: 126.9226, approx: 1, r: 4.8, n: 720, rec: ["球鞋", "二楼 DIY 鞋带和 T 恤"], tax: "ask", note: "帖主五家鞋店里最推荐这家。", t: 2, why: ["比较了五家店各自的长处", "旅游账号，结尾引导关注"], p: ["jinsh"] },
+  { c: "shop", s: "球鞋", zh: "FOLDER 弘大店", ko: "폴더 홍대점", addr: "서울 마포구 양화로 152-6", azh: "首尔市麻浦区杨花路152-6号", lat: 37.5557936, lng: 126.9228393, approx: 1, r: null, rec: ["New Balance", "多品牌球鞋"], hours: "营业到 21:00", tax: "ask", note: "帖主说这里的 New Balance 款式最好看。", t: 2, why: ["比较了五家店各自的长处", "没查到 Google 评分"], p: ["jinsh"] },
+  { c: "shop", s: "古着", zh: "四层古着 4F Vintage", ko: "4층빈티지", addr: "서울 마포구 양화로 177", azh: "首尔市麻浦区杨花路177号", lat: 37.5579912, lng: 126.9247562, r: 5.0, n: 830, rec: ["整栋四层的古着"], tax: "ask", note: "很大，帖主逛到累，趁早上精神好的时候去。", t: 3, why: ["日本作者逐家走访，写了累的地方", "Google 830 条评价"], p: ["shin"] },
+  { c: "shop", s: "古着", zh: "VINTAGE SANTA", ko: "빈티지산타 홍대", addr: "서울 마포구 홍익로 19 지하", azh: "首尔市麻浦区弘益路19号 地下", lat: 37.5541323, lng: 126.9225433, r: 4.8, n: 238, rec: ["美式与日系古着"], tax: "ask", note: "地下一大间，位置方便。", t: 3, why: ["日本作者实地走访", "Google 238 条评价"], p: ["shin"] },
+  { c: "shop", s: "动漫周边", zh: "Nyanya Land（吉伊卡哇）", ko: "냐냐랜드", addr: "서울 마포구 와우산로27길 28 지하1층 102호", azh: "首尔市麻浦区卧牛山路27街28号 地下1层102室", lat: 37.5544927, lng: 126.9269422, r: null, rec: ["吉伊卡哇周边", "玩偶", "钥匙扣"], hours: "13:00–20:00，周末 12:00–21:00（帖子）", tax: "ask", note: "新店，没查到 Google 评分。", t: 1, why: ["资讯账号的介绍文，不是亲身体验"], p: ["hotple"] },
+  { c: "shop", s: "香氛", zh: "GRANHAND 北村店（韩屋）", ko: "그랑핸드 북촌", addr: "서울 종로구 북촌로11길 19", azh: "首尔市钟路区北村路11街19号", lat: 37.5820768, lng: 126.9837559, approx: 1, r: 4.9, n: 325, rec: ["MUNAKI 木质调香水", "瓶身刻名字"], tax: "ask", note: "店员会陪着慢慢试香，送礼也合适。", more: [{ zh: "麻浦店，在弘大和新村之间", ko: "그랑핸드 마포", addr: "서울 마포구 와우산로37길 9" }], t: 3, why: ["写了选香过程和最后买的款", "Google 325 条评价"], p: ["irene"] },
+  { c: "shop", s: "香氛", zh: "hetras 安国店", ko: "헤트라스 안국", addr: "서울 종로구 창덕궁1길 42 1층", azh: "首尔市钟路区昌德宫1街42号 1层", lat: 37.5792862, lng: 126.9888998, approx: 1, r: null, rec: ["护手霜 Daisy", "皂香 Hug Soap"], hours: "11:00–20:00", tax: "ask", note: "平价香氛伴手礼。没查到 Google 评分。", t: 2, why: ["点名了具体产品", "清单帖，没写使用感受"], p: ["ching"] },
+  { c: "shop", s: "香氛", zh: "HAUS NOWHERE（Gentle Monster 集团空间）", ko: "하우스 노웨어 서울", addr: "서울 성동구 뚝섬로 433", azh: "首尔市城东区纛岛路433号", lat: 37.5382379, lng: 127.0589261, r: 4.8, n: 561, rec: ["大型装置", "眼镜与香氛", "Nudake 茶屋"], hours: "营业到 21:00", tax: "ask", note: "像看展一样逛，不买也值得走一圈。", t: 2, why: ["作者亲自跑过并拍照", "对这家只写了交通"], p: ["didi"] },
+  { c: "shop", saved: 1, s: "饰品", zh: "NYUNYU 明洞店", ko: "뉴뉴 명동점", addr: "서울 중구 명동4길 22 1-4층", azh: "首尔市中区明洞4街22号 1至4层", lat: 37.5628701, lng: 126.9836612, r: 4.4, n: 239, rec: ["耳环发饰", "包包", "袜子", "帽子围巾"], hours: "10:00–23:00（帖子）", tax: "yes", note: "店内有自助退税机，单笔满 ₩15,000 可用，带护照。东大门店开到凌晨 5 点。", more: [{ zh: "圣水店，也能自助退税", ko: "뉴뉴 성수점", addr: "서울 성동구 연무장길 89 2-3층" }], t: 2, why: ["楼层、时间、退税步骤都写得清楚", "另一位作者也说 NYUNYU 圣水店可自助退税", "整理型帖子，没写个人感受"], p: ["ala", "pz", "observe"] },
+  { c: "shop", s: "雨靴鞋履", zh: "Rockfish Weatherwear 圣水", ko: "락피쉬웨더웨어 성수", addr: "서울 성동구 연무장길 40", azh: "首尔市城东区演武场路40号 1至3层", lat: 37.5433618, lng: 127.0537068, approx: 1, r: 3.3, n: 127, rec: ["芭蕾平底鞋", "雨靴"], tax: "ask", note: "Google 只有 3.3 分，先试穿再决定。", t: 2, why: ["热门清单帖，每家一句话", "评分和帖子的热度对不上"], p: ["pz"] },
+  { c: "shop", s: "动漫周边", zh: "miffy Store Seoul", ko: "미피스토어 서울", addr: "서울 성동구 연무장13길 5", azh: "首尔市城东区演武场13街5号", lat: 37.5421458, lng: 127.0580048, r: 4.7, n: 89, rec: ["米菲玩偶", "文具", "生活杂货"], hours: "营业到 19:30", tax: "ask", note: "圣水站 3 号口走过去。", t: 2, why: ["帖子只列了店名地址", "Google 89 条评价佐证"], p: ["pico"] },
+  { c: "shop", s: "百货", zh: "The Hyundai Seoul 汝矣岛现代百货", ko: "더현대 서울", addr: "서울 영등포구 여의대로 108", azh: "首尔市永登浦区汝矣大路108号", lat: 37.5259638, lng: 126.9284184, r: 4.4, n: 11000, rn: "评价数为约数", rec: ["韩国设计师品牌", "地下美食街", "室内庭院"], hours: "营业到 20:00", tax: "ask", note: "很冷或下雪的日子，可以在室内待一整天。", t: 2, why: ["有自己的看法，但细节不多", "Google 一万多条评价"], p: ["dusty"] },
+  { c: "shop", s: "胶片相机", zh: "Ally Camera 延南", ko: "엘리카메라 연남", addr: "서울 마포구 성미산로29길 30-3 1층", azh: "首尔市麻浦区城美山路29街30-3号 1层", lat: 37.5655008, lng: 126.9221878, r: null, rec: ["拍立得", "玩具相机", "胶片与冲扫"], hours: "营业时间短，另有资料写 15:00–19:00、有休息日", tax: "ask", note: "店里像个相机博物馆。胶片款式不算多，去前先确认当天开不开。", t: 3, why: ["胶片爱好者的系列探店", "写明了胶片选择少的缺点"], p: ["film"] },
+  { c: "shop", s: "药局", zh: "弘大2号口 膏药贴药局（店名待确认）", ko: "홍대입구역 2번 출구", addr: "서울 마포구 양화로 지하 160", azh: "弘大入口站2号出口，出来左拐，下楼梯", lat: 37.5565, lng: 126.9229, approx: 1, r: null, rec: ["大号膏药贴 30 贴 ₩9,500", "眼药水", "胃药"], tax: "yes", note: "帖子没写店名，地图只会带你到 2 号出口。留言说旁边有 A Twosome Place，门口有中文牌子。有中文店员，可用支付宝和微信，带护照当场退税（依据是帖子）。膏药很粘，撕的时候会带下汗毛。", t: 3, why: ["写了价格，也和别家比过价", "多位留言者说在同一家买过"], p: ["mpharm"] },
+  { c: "shop", saved: 1, s: "胶片冲洗", zh: "延南胶片", ko: "연남필름", addr: "서울 마포구 성미산로29안길 11 2층 202호", azh: "首尔市麻浦区城美山路29An街11号 2层202室", lat: 37.565155, lng: 126.9228041, r: 4.3, n: 12, rec: ["冲洗加扫描，两卷约 ₩14,000", "胶卷", "底片相机"], hours: "周一至周四 11:00 开门，营业到 19:00", tax: "ask", note: "有人下午四点送去，五点半就收到邮件。价格来自另一篇没写店名的帖子，很可能是这家。", t: 3, why: ["一位作者写明第二次来这家，说了送洗和收件时间", "韩国顾客也有到店记录", "价格来自没写店名的那篇"], p: ["hoshin", "heesung", "mfilm"] },
+  { c: "shop", saved: 1, s: "文创杂货", zh: "ARTBOX 弘大 AK 店", ko: "아트박스 홍대AK점", addr: "서울 마포구 양화로 188 AK& 홍대 1층", azh: "首尔市麻浦区杨花路188号 AK& 弘大 1层", lat: 37.55792, lng: 126.926135, r: 4.1, n: 28, rec: ["贴纸手帐", "卡通周边", "生活小物"], hours: "11:00–22:00", tax: "ask", note: "就在弘大入口站 4 号口旁。新村也有一家 ARTBOX。", t: 2, why: ["帖子介绍的是整个品牌，没写这家分店", "图片来自官方，不是亲身逛的"], p: ["artbox"] },
+  { c: "shop", saved: 1, s: "香氛", zh: "伊和空间 IWA 安国店", ko: "이와 안국", addr: "서울 종로구 윤보선길 40 1층", azh: "首尔市钟路区尹潽善街40号 1层", lat: 37.5774591, lng: 126.9836148, approx: 1, r: 5.0, n: 168, rec: ["香水", "扩香"], hours: "11:00–20:00（官网）", tax: "ask", note: "香水约 ₩90,000 多。做韩屋民宿的品牌，把房间里的香味做成了产品。安国站走约 2 分钟。", t: 0, why: ["没找到 Threads 帖子", "Google 168 条评价"], p: [] },
+  { c: "shop", saved: 1, a: "东大门", s: "百货", zh: "DUNDUN 东大门店", ko: "던던 동대문점", addr: "서울 중구 을지로 264", azh: "首尔市中区乙支路264号", lat: 37.5658165, lng: 127.0070369, r: 4.6, n: 335, rec: ["3 楼整层大创", "UNIQLO", "美妆"], hours: "10:30–21:00（网上资料）", tax: "ask", note: "东大门历史文化公园站 11 号口旁。帖主说这里的大创比明洞好逛，游客少。退税要问各家店。", t: 3, why: ["两位作者各自去买过东西", "Google 335 条评价"], p: ["huange", "janice"] },
+  { c: "shop", saved: 1, s: "生活杂货", zh: "大创 Homeplus 上凤店", ko: "다이소 홈플러스상봉점", addr: "서울 중랑구 망우로 353 지하2층", azh: "首尔市中浪区忘忧路353号 地下2层", lat: 37.5984231, lng: 127.0917744, r: 4.6, n: 51, rec: ["美妆小样", "旅行收纳", "零食"], hours: "10:00–22:00，每月第二、四个周日可能休息", tax: "ask", note: "约 870 坪，号称首尔最大的大创，在首尔东边，离市中心较远。去前先确认当天营业。只想逛大创的话，DUNDUN 更近。", t: 3, why: ["作者亲自逛过，各区写得很细", "帖子是 2024 年的，现况可能不同"], p: ["badger"] },
+
+  // 主理人店
+  { c: "maker", s: "明信片", zh: "POSET 延禧 明信片店", ko: "포셋 연희", addr: "서울 서대문구 증가로 18 3층 305호", azh: "首尔市西大门区Jeungga路18号 3层305室", lat: 37.5700073, lng: 126.9312581, r: 4.6, n: 37, rec: ["独立创作者明信片"], hours: "12:00–20:00，周一休", tax: "ask", note: "整间店都是明信片。", t: 3, why: ["两位作者各自推荐", "没有推广链接"], p: ["fatty", "peaful"] },
+  { c: "maker", s: "独立书店", zh: "Your-Mind 独立书店", ko: "유어마인드", addr: "서울 서대문구 연희로 122 302호", azh: "首尔市西大门区延禧路122号 302室", lat: 37.5684372, lng: 126.9323866, r: 4.3, n: 172, rec: ["独立出版物", "文创小物"], tax: "ask", note: "似乎搬过家，旧攻略地址不同，以 Google 现址为准。", t: 3, why: ["多位作者推荐", "Google 172 条评价"], p: ["fatty", "peaful"] },
+  { c: "maker", s: "毛线编织", zh: "banul 编织故事", ko: "바늘이야기", addr: "서울 서대문구 연희로11가길 15", azh: "首尔市西大门区延禧路11Ga街15号", lat: 37.5670589, lng: 126.9283274, approx: 1, r: 4.8, n: 230, rec: ["毛线", "新手编织材料包", "二楼咖啡"], hours: "营业到 20:00", tax: "ask", note: "楼上可以边喝咖啡边织。", t: 3, why: ["中韩两位作者各自推荐", "店内细节具体，评分高"], p: ["mia", "fatty"] },
+  { c: "maker", s: "文具", zh: "ALLWRITE 文具店", ko: "올라이트", addr: "서울 서대문구 연희맛로 17-3", azh: "首尔市西大门区延禧味路17-3号", lat: 37.5667377, lng: 126.929261, r: 4.0, n: 1, rec: ["笔记本", "文具"], hours: "营业到 18:30，周六 12:30 开门", tax: "ask", note: "Google 只有 1 条评价，分数不能当真。", t: 2, why: ["延禧洞小店清单帖", "缺少评价佐证"], p: ["peaful"] },
+  { c: "maker", s: "文具", zh: "黑心 小小铅笔店", ko: "작은연필가게 흑심", addr: "서울 마포구 연희로 47 3층", azh: "首尔市麻浦区延禧路47号 3层", lat: 37.5629578, lng: 126.9277404, r: 4.7, n: 59, rec: ["老铅笔", "铅笔周边"], tax: "ask", note: "整间店只围绕铅笔。", t: 3, why: ["十年手帐爱好者的私人清单", "Google 59 条评价，分数一致"], p: ["dots"] },
+  { c: "maker", s: "明信片", zh: "Papereria 复古纸品", ko: "페이퍼레리아", addr: "서울 마포구 월드컵북로1길 64", azh: "首尔市麻浦区世界杯北路1街64号", lat: 37.5537256, lng: 126.91858, approx: 1, r: 5.0, n: 25, rec: ["复古明信片", "纸品"], hours: "营业到 19:00", tax: "ask", note: "在合井和弘大之间，喜欢收集纸品可以绕一下。", t: 3, why: ["十年手帐爱好者的私人清单", "Google 25 条评价全是好评"], p: ["dots"] },
+  { c: "maker", s: "原创周边", a: "望远", zh: "ZERO SPACE 望远（ZERO PER ZERO）", ko: "제로스페이스 망원", addr: "서울 마포구 망원동 398-2", azh: "首尔市麻浦区望远洞398-2号", lat: 37.5545995, lng: 126.9037976, r: 4.3, n: 181, rec: ["插画海报", "卡片", "文件夹等文具"], tax: "ask", note: "可以和望远市场排在一起。", t: 2, why: ["帖主逛过之后回答别人问地址", "Google 181 条评价佐证"], p: ["zero"] },
+  { c: "maker", s: "原创周边", zh: "One More Bag 西村", ko: "원모어백", addr: "서울 종로구 필운대로 6-1 2층", azh: "首尔市钟路区弼云大路6-1号 2层", lat: 37.5766409, lng: 126.9693539, r: 4.4, n: 87, rec: ["布包", "钥匙扣", "文具小物"], hours: "营业到 19:00", tax: "ask", note: "在景福宫西边的西村，可以和光化门一起走。", t: 3, why: ["十年手帐爱好者的私人清单", "Google 87 条评价"], p: ["dots"] },
+  { c: "maker", s: "手工艺", zh: "Repertory 手工艺选物", ko: "레퍼토리 성수", addr: "서울 성동구 연무장길 49 1층 3호", azh: "首尔市城东区演武场路49号 1层3室", lat: 37.5428016, lng: 127.0549152, r: 5.0, n: 184, rec: ["手工艺小物", "创作者作品"], hours: "11:30–20:00（帖子）", tax: "ask", note: "帖主逛了六家圣水小店，最惊喜的就是这家。", t: 3, why: ["六家里明确说了最喜欢哪家", "Google 184 条评价"], p: ["honey"] },
+
+  // 人生四格
+  { c: "photo", s: "胶片复古", zh: "Eternalog 胶片拍照亭", ko: "이터널로그 홍대", addr: "서울 마포구 와우산로29길 48-24 1층 103호", azh: "首尔市麻浦区卧牛山路29街48-24号 1层103室", lat: 37.556123, lng: 126.9277587, approx: 1, r: 4.5, n: 18, rec: ["黑白胶片四格"], hours: "营业到 20:00", note: "1960 年代欧洲胶片机。帖子写一次 ₩6,000、只收信用卡、只出一张。机器维修会临时休息，去前看店家 Instagram。投币后约 3 秒就开拍，眼睛平视前方。", more: [{ zh: "圣水店，人更多", ko: "이터널로그 성수", addr: "서울 성동구 연무장5가길 14 1층 101호" }], t: 3, why: ["步骤、价格、注意事项都很具体", "留言有其他人补充更新"], p: ["jc", "khcl"] },
+  { c: "photo", s: "手绘和小书", zh: "50page 拍照成书", ko: "50페이지", addr: "서울 마포구 동교로38길 42", azh: "首尔市麻浦区东桥路38街42号（右侧）", lat: 37.5610558, lng: 126.9256739, r: null, rec: ["连拍 50 张做成小书"], note: "帖子写不到 200 台币。没查到 Google 评分。", t: 3, why: ["亲身体验，互动很多", "留言有人补充了地址"], p: ["sandy"] },
+  { c: "photo", s: "胶片复古", zh: "Dub.t 复古拍照亭 想象广场店", ko: "Dub.t 홍대 상상마당점", addr: "서울 마포구 서교동 364-21", azh: "首尔市麻浦区西桥洞364-21号（想象广场旁）", lat: 37.5509886, lng: 126.9210678, approx: 1, r: null, rec: ["星星背景", "复古滤镜"], note: "位置按旁边的想象广场大楼估算，去前在地图上搜店名。", t: 2, why: ["时尚媒体 POPBEE 的三选清单", "没有亲身体验，也没查到评分"], p: ["pop"] },
+  { c: "photo", s: "特别场景", zh: "Reverie Studio 巨型四格", ko: "레버리스튜디오 성수", addr: "서울 성동구 왕십리로 109 1층", azh: "首尔市城东区往十里路109号 1层", lat: 37.5456241, lng: 127.0447487, approx: 1, r: null, rec: ["能挂墙的巨型四格"], hours: "11:00–20:00（帖子）", note: "人多，要先在 Instagram @reveriestudio_black 私信预约。限时 5 分钟，选 4 张，修图另收费。", t: 3, why: ["亲身拍过，流程和限制写得清楚", "没查到 Google 评分"], p: ["para"] },
+  { c: "photo", s: "自然人像", zh: "Photoism 弘大", ko: "포토이즘 박스 서울 연남 2호점", addr: "서울 마포구 양화로23길 28", azh: "首尔市麻浦区杨花路23街28号", lat: 37.5595366, lng: 126.9249755, approx: 1, r: null, rec: ["偶像合拍框", "选离 MONO 远的那家"], hours: "24 小时（网上资料）", note: "这一带有三家 Photoism：MONO 同排两家，对面一家。帖主说同排离 MONO 近的拍出来惨白，远的自然。留言里有人说法相反，隔间不同效果也不同。帖子没写门牌，这个地址是附近查到的分店，到了以 MONO 为准来认。", t: 2, why: ["亲身拍过，对比很具体", "留言意见不一，有人觉得近的那家也不错"], p: ["mism", "terri", "sreb"], more: [{ zh: "弘大站店，有梳妆台和道具", ko: "포토이즘 박스 홍대역점", addr: "서울 마포구 어울마당로 134" }] },
+  { c: "photo", s: "胶片复古", saved: 1, zh: "Cambag 弘大店", ko: "캠백 홍대", addr: "서울 마포구 와우산로21길 20", azh: "首尔市麻浦区卧牛山路21街20号", lat: 37.5524777, lng: 126.9229577, r: null, rec: ["复古数码相机滤镜", "黑白滤镜", "白底或黑底"], note: "2026 年秋天新开，四个拍照间。常要排队，工作日下午人少。", more: [{ zh: "圣水店", ko: "캠백 성수점", addr: "서울 성동구 연무장길 12" }, { zh: "文来店，在回想鰤鱼店旁边", ko: "캠백 문래", addr: "서울 영등포구 도림로133길 3" }], t: 3, why: ["弘大店的帖子有两千多人点赞，留言多数说好看", "也有人说拍出来不满意"], p: ["ngai", "icirsm", "godlba"] },
+  { c: "photo", s: "自然人像", zh: "Mono Mansion 弘大店", ko: "모노맨션 홍대점", addr: "서울 마포구 어울마당로 113-1 1층", azh: "首尔市麻浦区谐和广场路113-1号 1层", lat: 37.5550, lng: 126.9229, approx: 1, r: 5.0, n: 2, rec: ["雾蒙蒙的柔和滤镜"], note: "名气最大，延南、圣水、新沙也有。热门时段排队很久，旁边就有别的拍照亭。", t: 3, why: ["亲身拍过，说好看又不贵，拍的是新沙店", "也有人觉得很普通"], p: ["isab"] },
+  { c: "photo", s: "特别场景", zh: "Photo Objet 鱼缸拍照亭", ko: "포토오브제 홍대점", addr: "서울 마포구 어울마당로 113 1층", azh: "首尔市麻浦区谐和广场路113号 1层", lat: 37.5549644, lng: 126.9229446, r: null, rec: ["隔着金鱼缸拍", "洗衣机视角"], hours: "24 小时（网上资料）", note: "等鱼游过来再按遥控器，穿浅色衣服更好看。", more: [{ zh: "圣水店，有洗衣机和飞机座位", ko: "포토오브제 성수점", addr: "서울 성동구 연무장길 43-1 104호" }], t: 3, why: ["亲身拍过，说好看但金鱼难控制", "另一位作者拍过圣水店的洗衣机"], p: ["khcl", "yanyu"] },
+  { c: "photo", s: "特别场景", zh: "PICDOT 弘大旗舰店", ko: "픽닷 홍대 플래그십스토어", addr: "서울 마포구 와우산로21길 34 1층", azh: "首尔市麻浦区卧牛山路21街34号 1层", lat: 37.5525517, lng: 126.9221638, r: 5.0, n: 1, rec: ["人行横道背景", "网球场背景", "飞机背景"], hours: "24 小时", note: "背景最多的一家，适合想拍出故事感的人。", t: 2, why: ["作者列在自己拍过的弘大清单里", "只写了一句"], p: ["khcl"] },
+  { c: "photo", s: "特别场景", zh: "BYTP 地铁站拍照亭", ko: "BYTP", addr: "서울 마포구 와우산로21길 26 1층", azh: "首尔市麻浦区卧牛山路21街26号 1层", lat: 37.5524401, lng: 126.9225378, r: 4.4, n: 28, rec: ["地铁车厢背景"], hours: "24 小时", note: "适合一群朋友。一次约 ₩7,000（网上资料）。", t: 2, why: ["作者进店看过，但自己没拍"], p: ["khcl"] },
+  { c: "photo", s: "特别场景", zh: "Photolab+ 小熊拍照亭", ko: "포토랩플러스 홍대점", addr: "서울 마포구 어울마당로 76-1", azh: "首尔市麻浦区谐和广场路76-1号", lat: 37.5518641, lng: 126.9216373, r: null, rec: ["小熊主题", "可选的相框很多"], hours: "24 小时", note: "店里布景多，不拍四格也适合自拍。", t: 3, why: ["亲身拍过，写了颜色和相框"], p: ["khcl"] },
+  { c: "photo", s: "全身穿搭", zh: "PIXX 木盒子拍照亭 延南", ko: "픽스 연남점", addr: "서울 마포구 동교로38길 38 1층", azh: "首尔市麻浦区东桥路38街38号 1层", lat: 37.5611815, lng: 126.9256497, r: 5.0, n: 2, rec: ["能拍全身", "原木风背景"], hours: "24 小时（网上资料）", note: "坐进大木盒里拍，倒数很快，先想好姿势。网上也有写杨花路23街44号的，去前看一眼地图。", more: [{ zh: "圣水店", ko: "픽스 성수", addr: "서울 성동구 연무장길 109 1층" }], t: 3, why: ["亲身拍过，放在清单第一家"], p: ["khcl"] },
+  { c: "photo", s: "全身穿搭", zh: "DON'T LXXK UP 圣水店", ko: "돈룩업 성수", addr: "서울 성동구 연무장7길 5", azh: "首尔市城东区演武场7街5号", lat: 37.5432278, lng: 127.0543834, r: null, rec: ["从头顶俯拍", "拍全身穿搭"], note: "俯拍机位是招牌。弘大店已经停业。", t: 2, why: ["诊所账号整理的清单", "没有亲身体验"], p: ["ogana", "meme"] },
+  { c: "photo", s: "全身穿搭", zh: "SHOT UP 小熊堆拍照亭 圣水", ko: "샷업 성수점", addr: "서울 성동구 성수이로7가길 22 1층", azh: "首尔市城东区圣水二路7Ga街22号 1层", lat: 37.5421235, lng: 127.0557052, approx: 1, r: null, rec: ["躺在小熊堆里俯拍", "电梯俯拍"], note: "地方不大，三个人以内最好拍。", t: 0, why: ["来自圣水本地杂志 2026 年 3 月的介绍", "没找到 Threads 或小红书帖子"], p: [] },
+  { c: "photo", s: "自然人像", zh: "Haru Film 弘大店", ko: "하루필름 홍대점", addr: "서울 마포구 어울마당로 75 1층", azh: "首尔市麻浦区谐和广场路75号 1层", lat: 37.5518832, lng: 126.9213444, r: 4.0, n: 1, rec: ["清新柔光滤镜"], note: "电子照片只留 24 小时，拍完马上扫码存好。", t: 1, why: ["诊所账号整理的清单", "没有亲身体验"], p: ["sreb"] },
+  { c: "photo", s: "胶片复古", zh: "45ID 拍立得肖像 新沙", ko: "45ID 가로수길", addr: "서울 강남구 도산대로15길 32 3-4층", azh: "首尔市江南区岛山大路15街32号 3至4层", lat: 37.5203329, lng: 127.0237537, r: 3.0, n: 2, rec: ["拍立得质感的肖像"], hours: "营业到 21:00", note: "没有摄影师也不修图，自己按快门。弘大也有一家，听说要预约。", t: 3, why: ["亲身拍过，说成品超满意"], p: ["isab"] },
+  { c: "photo", s: "手绘和小书", zh: "橡子漫画 手绘四格", ko: "도토리 캐리커쳐", addr: "서울 마포구 동교로38길 34 1층", azh: "首尔市麻浦区东桥路38街34号 1层", lat: 37.5614189, lng: 126.9255426, r: 4.6, n: 40, rec: ["画师手绘的四格漫画"], hours: "营业到 21:00", note: "画师现场画，大约等 15 分钟。帖主说只有延南店画四格。", t: 3, why: ["亲身画过，写了很长的感受"], p: ["yanyu"] },
+
+  // 玩
+  { c: "play", zh: "首尔广场滑冰场", ko: "서울광장 스케이트장", until: "2027-02-09", addr: "서울 중구 세종대로 110", azh: "首尔市中区世宗大路110号", lat: 37.5667893, lng: 126.9784204, r: 4.4, n: 775, rec: ["滑冰 约 ₩1,000"], hours: "周日至周四 10:00–21:30，周五六到 00:30", note: "2026-12-18 至 2027-02-09 开放。", t: 3, why: ["日期与时间已对照官方网站"], p: ["daph"] },
+  { c: "play", zh: "清溪川首尔灯节", ko: "서울빛초롱축제", until: "2027-01-31", addr: "서울 중구 태평로1가 1 청계광장", azh: "首尔市中区太平路1街1号 清溪广场", lat: 37.56727, lng: 126.977, approx: 1, r: 4.4, n: 8600, rn: "清溪广场的评分", rec: ["韩纸灯笼夜景"], note: "12-11 至 2027-01-31，沿河约 1.2 公里，天黑后最好看。", t: 3, why: ["帖子注明资料来自首尔市政府", "日期具体"], p: ["daph"] },
+  { c: "play", zh: "京义线林荫道 延南段", ko: "경의선숲길 연남", addr: "서울 마포구 동교로51길 133", azh: "首尔市麻浦区东桥路51街133号", lat: 37.5645559, lng: 126.9260712, approx: 1, r: 4.5, n: 3279, rec: ["散步", "串起延南小店"], note: "五月有玫瑰，冬天清静，适合当散步主轴。", t: 3, why: ["多篇帖子提到", "Google 三千多条评价"], p: ["ccc", "dyn"] },
+  { c: "play", zh: "梨花女子大学 ECC", ko: "이화여대 ECC", addr: "서울 서대문구 이화여대길 52", azh: "首尔市西大门区梨花女大街52号", lat: 37.5621748, lng: 126.9460053, r: 4.6, n: 1568, rn: "整所大学的评分", rec: ["峡谷建筑", "艺术影院 Arthouse Momo"], note: "这是校园，请留意开放规定。", t: 3, why: ["写了多条路线，像本地人的经验", "留言是真实交流"], p: ["dyn"] },
+  { c: "play", saved: 1, a: "望远", zh: "望远市场", ko: "망원시장", addr: "서울 마포구 포은로6길 27", azh: "首尔市麻浦区圃隐路6街27号", lat: 37.5563654, lng: 126.9061138, approx: 1, r: 4.3, n: 8929, rec: ["糖饼", "手工刀削面", "鲷鱼烧", "当季水果"], note: "离弘大两站地铁，帖主说比广藏市场便宜、人也少。留 2 小时左右，尽量别周一去，不少摊位休息。", t: 3, why: ["三位作者各自去过", "写了花多久、买了什么、花多少钱"], p: ["hker", "siaso", "linyi"] },
+  { c: "play", zh: "KT 온마루 复古通信展", ko: "KT 온마루", addr: "서울 종로구 세종대로 178 KT광화문빌딩 West 2층", azh: "首尔市钟路区世宗大路178号 KT光化门大楼West 2层", lat: 37.5721512, lng: 126.9778751, r: 4.7, n: 19, rec: ["老手机", "拨号上网", "公用电话体验"], hours: "10:00–18:00，周日休（帖子）", note: "免费。去滑冰场或灯节之前可以先来暖一暖。", t: 2, why: ["信息完整", "城市资讯账号，评价还少"], p: ["sguide"] },
+  { c: "play", zh: "国立现代美术馆 首尔馆", ko: "국립현대미술관 서울", addr: "서울 종로구 삼청로 30", azh: "首尔市钟路区三清路30号", lat: 37.5788651, lng: 126.9806797, r: 4.7, n: 4543, rec: ["当代艺术展"], show: { until: "2027-02-09", rec: ["徐道濩大型回顾展", "半透明的“布房子”"], note: "徐道濩个展到 2027-02-09。" }, hours: "10:00–18:00，周三六到 21:00（以官网为准）", note: "就在三清路上，可以和北村排在一起。", t: 3, why: ["有作者亲自去看过", "展期与新闻报道一致"], p: ["hama", "artat"] },
+  { c: "play", zh: "北村韩屋村", ko: "북촌한옥마을", addr: "서울 종로구 계동길 37", azh: "首尔市钟路区桂洞街37号（北村文化中心）", lat: 37.5823919, lng: 126.9858648, approx: 1, r: 4.4, n: 25128, rec: ["韩屋巷子", "上坡口取景"], hours: "10 点后开放参观（帖子）", note: "这里住着居民，请小声。10 点前先去附近吃早餐刚好。", t: 3, why: ["作者亲自跑过，写了开放时间和取景位置", "帖子互动很多"], p: ["didi"] },
+  { c: "play", zh: "国立中央博物馆", ko: "국립중앙박물관", addr: "서울 용산구 서빙고로 137", azh: "首尔市龙山区西冰库路137号", lat: 37.5239642, lng: 126.9803144, r: 4.7, n: 29819, rec: ["常设展", "博物馆文创 MU:DS"], note: "帖主建议至少留 4 小时。", t: 3, why: ["给了实际的时间建议", "另一篇求推荐帖里，留言也有人推荐", "Google 近三万条评价"], p: ["haru", "mask"] },
+  { c: "play", zh: "星空图书馆 COEX", ko: "별마당 도서관", addr: "서울 강남구 영동대로 513 스타필드 코엑스몰 B1", azh: "首尔市江南区永东大路513号 Starfield COEX Mall 地下1层", lat: 37.5125275, lng: 127.0588489, approx: 1, r: 4.6, n: 8300, rec: ["通顶书墙", "商场顺便逛"], hours: "营业到 22:00", note: "去江南那天顺路看。", t: 3, why: ["作者亲自去过，路线具体", "Google 八千多条评价"], p: ["didi"] },
+  { c: "play", saved: 1, zh: "汝矣岛汉江公园", ko: "여의도 한강공원", addr: "서울 영등포구 여의동로 330", azh: "首尔市永登浦区汝矣东路330号", lat: 37.5256731, lng: 126.9360586, r: 4.5, n: 18553, rec: ["便利店煮拉面（金拉面辣味）", "江边散步", "看夜景"], hours: "全天开放", note: "冬天江边风大，多穿一点。可以和伽阳刀削面排在一起。", t: 0, why: ["来自站长收藏", "Google 一万八千多条评价"], p: [] },
+  { c: "play", saved: 1, zh: "T1 Base Camp 电竞网吧", ko: "T1 베이스캠프 홍대", addr: "서울 마포구 양화로 147 지하1층", azh: "首尔市麻浦区杨花路147号 地下1层", lat: 37.5560503, lng: 126.9220545, r: 4.5, n: 572, rec: ["通宵打游戏", "点面和猪排饭", "T1 周边"], hours: "24 小时，周边店 10:30–22:00", note: "站长笔记：面和猪排饭都好吃，坐红眼航班的可以来打发时间。", t: 0, why: ["来自站长的去过清单", "Google 572 条评价"], p: [] },
+  { c: "play", zh: "WONDERLAND 免费艺术展", ko: "워킹위드프렌드", addr: "서울 용산구 한남대로 162", azh: "首尔市龙山区汉南大路162号", lat: 37.5425, lng: 127.0026, approx: 1, r: 3.8, n: 5, rec: ["日本艺术家 Kentaro Okawara 个展", "整栋楼都能拍照"], note: "免费。展到 2027 年 1 月 31 日。", until: "2027-01-31", t: 2, why: ["Threads 上有多人推荐", "展期在主办方资料里核对过"], p: ["hsieh"] },
+];
+
+const ROUTES = [
+  { zh: "拍一下午人生四格", ko: "네컷 투어", go: ["도토리 캐리커쳐", "픽스 연남점", "모노맨션 홍대점", "포토오브제 홍대점", "캠백 홍대", "BYTP", "픽닷 홍대 플래그십스토어"], tip: "从延南洞走到弘大。避开晚上六点到十点，排队最久。" },
+  { zh: "汝矣岛的江边傍晚", ko: "여의도 한강", go: ["더현대 서울", "가양칼국수버섯매운탕", "여의도 한강공원"], tip: "先逛百货，再喝热汤，吃饱了去江边走走。" },
+  { zh: "延禧洞的安静半天", ko: "연희동 산책", go: ["연희김밥 본점", "바늘이야기", "연희동국화빵", "매뉴팩트커피 연희본점", "유어마인드", "포셋 연희"], tip: "避开周一：POSET 休息。下午出发，菊花面包傍晚就关门。" },
+  { zh: "延南洞慢慢逛", ko: "연남동 골목", go: ["경의선숲길 연남", "조앤도슨", "메이드바이 연남", "오츠커피 연남", "50페이지"], tip: "小店大多中午才开。先吃法式吐司，再往里走。" },
+  { zh: "弘大购物到晚上", ko: "홍대 쇼핑", go: ["이터널로그 홍대", "오브젝트 서교점", "위드뮤 홍대AK&점", "올리브영 홍대타운", "무신사 스토어 홍대", "루프 홍대점"], tip: "带上护照原件。拍照亭先去，服饰店多半开到 23:00。" },
+  { zh: "市中心的冬夜", ko: "겨울밤", go: ["서울광장 스케이트장", "서울빛초롱축제"], tip: "两处走路就能接上。灯节天黑后再看。" },
+  { zh: "安国与北村的早晨", ko: "안국 · 북촌", go: ["어니언 안국점", "북촌한옥마을", "그랑핸드 북촌", "자이소 안국", "무구옥", "국립현대미술관 서울"], tip: "七八点先吃早餐，十点后再进韩屋村。周三和周六美术馆开得晚，可以放到最后。" },
+  { zh: "圣水洞一天", ko: "성수동 하루", go: ["레버리스튜디오 성수", "뉴믹스 성수점", "조조칼국수 성수점", "레퍼토리 성수", "미피스토어 서울", "하우스 노웨어 서울"], tip: "小店多半 11 点后开。巨型四格要先预约，按预约时间调整顺序。" },
+  { zh: "望远市场边走边吃", ko: "망원동 먹방", go: ["망원시장", "홍두깨손칼국수", "훈훈호떡", "어글리베이커리", "제로스페이스 망원"], tip: "别选周一和周二，有些店休息。空着肚子去，两小时差不多。" },
+];
+
+</script>
+<script>
+// 首尔公共厕所，来自 OpenStreetMap（© OpenStreetMap contributors，ODbL）
+// [纬度, 经度, 韩文名, 是否收费, 开放时间]
+const TOILETS = [
+[37.61706, 126.96108, "구기화장실", 0, ""],
+[37.5227, 126.97766, "", 0, ""],
+[37.47186, 127.04237, "", 1, ""],
+[37.48934, 127.05632, "", 0, ""],
+[37.47409, 127.03928, "", 1, ""],
+[37.59113, 126.99015, "와룡공원입구 화장실", 0, ""],
+[37.59158, 126.99304, "", 0, ""],
+[37.56858, 126.99218, "", 0, ""],
+[37.53726, 126.94163, "", 0, ""],
+[37.54173, 126.9332, "", 0, ""],
+[37.5434, 126.92132, "", 0, ""],
+[37.54645, 126.90745, "", 0, ""],
+[37.57735, 126.90328, "", 0, ""],
+[37.5835, 126.90957, "", 0, ""],
+[37.59194, 126.91406, "", 0, ""],
+[37.59603, 126.91501, "", 0, ""],
+[37.56991, 126.96822, "", 0, ""],
+[37.60874, 127.08686, "", 0, ""],
+[37.56235, 127.04929, "", 0, ""],
+[37.5075, 127.05141, "", 0, ""],
+[37.50725, 127.04806, "", 0, ""],
+[37.60495, 127.08873, "", 0, ""],
+[37.55683, 127.00381, "", 0, ""],
+[37.55461, 126.9999, "", 0, ""],
+[37.56939, 126.97892, "", 0, ""],
+[37.52754, 126.87349, "오목공원 화장실", 0, ""],
+[37.51785, 126.88182, "", 0, ""],
+[37.55931, 126.97501, "숭례문광장 화장실", 0, ""],
+[37.51521, 127.05807, "", 0, ""],
+[37.5715, 126.97685, "", 0, ""],
+[37.5665, 126.97542, "", 0, ""],
+[37.56538, 126.97384, "", 0, ""],
+[37.56683, 126.97362, "", 0, ""],
+[37.55205, 126.91555, "", 0, ""],
+[37.55472, 126.90801, "", 0, ""],
+[37.47622, 127.01425, "", 0, ""],
+[37.54254, 126.9017, "", 0, ""],
+[37.4986, 127.02719, "", 0, ""],
+[37.49767, 127.0281, "", 0, ""],
+[37.49699, 127.00331, "", 0, ""],
+[37.49778, 127.00301, "", 0, ""],
+[37.54345, 126.95871, "", 0, ""],
+[37.5448, 126.96346, "", 0, ""],
+[37.5461, 126.96055, "", 0, ""],
+[37.54669, 126.96171, "", 0, ""],
+[37.54494, 126.96226, "", 0, ""],
+[37.56905, 126.88221, "", 0, ""],
+[37.56348, 126.89789, "", 0, ""],
+[37.55454, 126.91261, "", 0, ""],
+[37.5438, 126.89892, "", 0, ""],
+[37.55492, 126.9022, "", 0, ""],
+[37.54887, 126.92518, "", 0, ""],
+[37.55222, 126.90009, "", 0, ""],
+[37.55364, 126.89966, "", 0, ""],
+[37.60215, 127.00722, "정릉 화장실", 0, ""],
+[37.54944, 126.91311, "", 0, ""],
+[37.57602, 126.96829, "사직공원 화장실", 0, ""],
+[37.57519, 126.96715, "", 0, ""],
+[37.57012, 126.98423, "", 0, ""],
+[37.57012, 126.98539, "", 0, ""],
+[37.55811, 126.99345, "", 0, ""],
+[37.58036, 126.97943, "", 0, ""],
+[37.58142, 126.97961, "", 0, ""],
+[37.47523, 127.05029, "", 0, ""],
+[37.47524, 127.05031, "", 0, ""],
+[37.52918, 127.07199, "", 0, ""],
+[37.56625, 126.9772, "", 0, ""],
+[37.5126, 127.07085, "", 0, ""],
+[37.54517, 127.08076, "", 0, ""],
+[37.54557, 127.07954, "", 0, ""],
+[37.54389, 127.09228, "", 0, ""],
+[37.47957, 127.01401, "", 0, ""],
+[37.55891, 126.97616, "", 0, ""],
+[37.61014, 127.09339, "간이화장실", 0, ""],
+[37.55463, 126.93139, "", 0, ""],
+[37.55474, 126.93139, "", 0, ""],
+[37.58218, 126.97809, "", 0, ""],
+[37.53424, 126.98887, "", 0, ""],
+[37.60117, 126.91868, "", 0, ""],
+[37.59898, 126.91133, "", 0, ""],
+[37.58303, 126.90663, "", 0, ""],
+[37.48965, 127.06669, "개포근린공원 화장실", 0, ""],
+[37.54698, 126.87498, "", 0, ""],
+[37.49639, 127.00354, "", 0, ""],
+[37.54409, 126.87829, "", 0, ""],
+[37.55335, 126.98111, "", 0, ""],
+[37.57426, 126.98245, "", 0, ""],
+[37.57418, 126.98239, "", 0, ""],
+[37.53026, 127.02993, "", 0, ""],
+[37.61289, 127.07076, "", 0, ""],
+[37.54102, 126.89529, "", 0, ""],
+[37.55109, 127.03658, "", 0, ""],
+[37.57626, 127.07872, "", 0, ""],
+[37.57216, 127.02347, "", 0, ""],
+[37.57385, 127.02415, "", 0, ""],
+[37.57504, 127.00982, "", 0, ""],
+[37.55084, 127.06114, "", 0, ""],
+[37.55527, 126.98507, "", 0, ""],
+[37.58588, 126.98166, "삼청동공중화장실", 0, ""],
+[37.57649, 126.99634, "창경궁 화장실", 0, ""],
+[37.58104, 126.99604, "창경궁 화장실", 0, ""],
+[37.54973, 127.08245, "", 0, ""],
+[37.54959, 127.0815, "장애인용 화장실", 0, ""],
+[37.54881, 127.08063, "장애인용 화장실", 0, ""],
+[37.54962, 127.08021, "", 0, ""],
+[37.54909, 127.07971, "", 0, ""],
+[37.56195, 127.02711, "", 0, ""],
+[37.58599, 127.07373, "", 0, ""],
+[37.53188, 127.02655, "", 0, ""],
+[37.53059, 126.88003, "", 0, ""],
+[37.55891, 126.9943, "", 0, ""],
+[37.55397, 127.04674, "살곶이진입부 개방화장실", 0, ""],
+[37.54449, 126.96233, "", 0, ""],
+[37.47949, 127.08134, "", 0, ""],
+[37.56606, 127.00827, "", 0, ""],
+[37.56339, 126.9867, "", 0, ""],
+[37.57154, 126.98725, "", 0, ""],
+[37.61431, 126.87418, "", 0, ""],
+[37.56614, 126.89615, "", 0, ""],
+[37.57841, 126.98946, "", 0, ""],
+[37.57247, 126.98892, "", 0, ""],
+[37.57783, 126.98828, "", 0, ""],
+[37.56333, 126.98306, "", 0, ""],
+[37.56888, 126.96845, "", 0, ""],
+[37.51796, 127.07907, "", 0, ""],
+[37.54319, 127.03996, "놀이터화장실", 0, ""],
+[37.58516, 126.90278, "", 0, ""],
+[37.56989, 126.92351, "", 0, ""],
+[37.56269, 126.91086, "", 0, ""],
+[37.56226, 126.91051, "", 0, ""],
+[37.58831, 126.93192, "", 0, ""],
+[37.55562, 126.96867, "", 0, "24/7"],
+[37.54486, 126.91021, "", 0, ""],
+[37.55539, 126.89549, "", 0, ""],
+[37.49254, 126.94351, "", 0, ""],
+[37.5625, 126.91547, "", 0, ""],
+[37.61954, 126.9541, "", 0, ""],
+[37.56571, 126.91083, "", 0, ""],
+[37.55268, 126.93029, "", 0, ""],
+[37.55021, 126.90405, "", 0, ""],
+[37.5732, 126.92282, "", 0, ""],
+[37.51877, 127.07457, "", 0, ""],
+[37.51858, 127.07687, "", 0, ""],
+[37.51777, 127.08168, "", 0, ""],
+[37.51655, 127.06953, "", 0, ""],
+[37.57452, 126.89804, "", 0, ""],
+[37.56521, 126.89409, "", 0, ""],
+[37.5642, 126.89243, "", 0, ""],
+[37.56177, 126.8917, "", 0, ""],
+[37.56217, 126.89637, "", 0, ""],
+[37.56737, 126.87955, "", 0, ""],
+[37.49759, 126.96975, "", 0, ""],
+[37.49705, 126.97119, "", 0, ""],
+[37.49928, 126.92656, "", 0, ""],
+[37.60599, 126.94993, "", 0, ""],
+[37.49536, 126.96774, "", 0, ""],
+[37.57967, 126.88314, "", 0, ""],
+[37.57516, 126.88284, "", 0, ""],
+[37.57564, 126.88144, "", 0, ""],
+[37.57564, 126.88144, "", 0, ""],
+[37.5757, 126.88136, "", 0, ""],
+[37.56061, 126.88897, "", 0, ""],
+[37.56053, 126.8891, "", 0, ""],
+[37.56315, 126.88483, "", 0, ""],
+[37.56445, 126.88258, "", 0, ""],
+[37.56612, 126.87899, "", 0, ""],
+[37.56612, 126.87917, "", 0, ""],
+[37.5691, 126.87403, "", 0, ""],
+[37.56896, 126.87391, "", 0, ""],
+[37.56312, 126.88482, "", 0, ""],
+[37.47146, 127.03449, "", 0, ""],
+[37.47187, 127.03741, "", 0, ""],
+[37.47017, 127.0358, "", 0, ""],
+[37.52858, 127.00761, "", 0, ""],
+[37.61756, 126.97581, "", 0, ""],
+[37.61258, 126.98264, "", 0, ""],
+[37.59465, 126.9488, "", 0, ""],
+[37.54269, 127.03493, "", 0, ""],
+[37.59606, 126.912, "", 0, ""],
+[37.56052, 127.01341, "", 0, ""],
+[37.59799, 126.91218, "", 0, ""],
+[37.59562, 126.91442, "", 0, ""],
+[37.49835, 126.95971, "", 0, ""],
+[37.5179, 126.97053, "", 0, ""],
+[37.49088, 127.04422, "", 0, ""],
+[37.59171, 126.90812, "", 0, ""],
+[37.52014, 127.06341, "", 0, ""],
+[37.59124, 127.06697, "", 0, ""],
+[37.5907, 127.06517, "", 0, ""],
+[37.50312, 127.00316, "", 0, ""],
+[37.57425, 126.98515, "", 0, ""],
+[37.57425, 126.98515, "", 0, ""],
+[37.57421, 126.98511, "", 0, ""],
+[37.48409, 126.92645, "", 0, ""],
+[37.49324, 126.92226, "", 0, ""],
+[37.55973, 126.97678, "", 0, ""],
+[37.59468, 127.09928, "", 0, ""],
+[37.59134, 127.07283, "", 0, ""],
+[37.58611, 127.07381, "", 0, ""],
+[37.58608, 127.07375, "", 0, ""],
+[37.56056, 127.06831, "", 0, ""],
+[37.58139, 126.97859, "", 0, ""],
+[37.57803, 126.98866, "", 0, ""],
+[37.5068, 127.09846, "", 0, ""],
+[37.59777, 127.07113, "", 0, ""],
+[37.57244, 127.01878, "", 0, "Su-Sa 10:00-18:00"],
+[37.54636, 127.03045, "", 0, ""],
+[37.55085, 127.02925, "", 0, ""],
+[37.55384, 127.02729, "", 0, "24/7"],
+[37.55309, 127.02898, "", 0, "24/7"],
+[37.55404, 127.02841, "", 0, "24/7"],
+[37.55205, 127.03859, "", 0, ""],
+[37.58626, 127.04722, "", 0, ""],
+[37.58093, 127.07999, "", 0, ""],
+[37.57976, 127.07924, "", 0, ""],
+[37.56725, 126.99816, "", 0, ""],
+[37.57049, 127.00114, "", 0, ""],
+[37.57044, 127.00115, "", 0, ""],
+[37.61868, 127.07936, "", 0, ""],
+[37.61792, 127.07494, "", 0, ""],
+[37.59557, 127.09883, "", 0, ""],
+[37.57778, 126.99233, "", 0, ""],
+[37.47673, 126.98264, "", 0, ""],
+[37.57458, 126.95725, "", 0, ""],
+[37.54608, 127.04141, "", 0, ""],
+[37.54862, 127.03891, "", 0, ""],
+[37.54291, 127.04175, "", 0, ""],
+[37.54117, 127.03197, "", 0, ""],
+[37.54133, 127.03914, "", 0, ""],
+[37.54149, 127.0435, "", 0, ""],
+[37.52892, 126.96908, "", 0, ""],
+[37.49637, 127.09813, "", 0, ""],
+[37.49182, 127.07336, "", 0, ""],
+[37.54484, 127.04361, "", 0, ""],
+[37.54449, 127.04429, "", 0, ""],
+[37.50325, 126.97596, "", 0, ""],
+[37.58008, 126.88871, "", 0, ""],
+[37.51369, 126.89388, "", 0, ""],
+[37.54114, 126.94539, "", 0, ""],
+[37.51386, 126.95451, "", 0, ""],
+[37.52617, 126.92382, "", 0, ""],
+[37.53031, 127.08253, "", 0, ""],
+[37.52941, 127.07828, "", 0, ""],
+[37.5457, 126.88634, "", 0, ""],
+[37.54487, 126.89165, "", 0, ""],
+[37.54504, 126.89269, "", 0, ""],
+[37.54343, 126.8935, "", 0, ""],
+[37.54169, 126.89652, "", 0, ""],
+[37.50964, 126.96491, "", 0, ""],
+[37.52172, 126.94153, "", 0, ""],
+[37.5274, 126.9345, "", 0, ""],
+[37.52876, 126.93158, "", 0, ""],
+[37.52865, 126.93165, "", 0, ""],
+[37.53065, 126.92974, "", 0, ""],
+[37.5307, 126.92755, "", 0, ""],
+[37.53427, 126.9185, "", 0, ""],
+[37.5348, 126.91554, "", 0, ""],
+[37.53926, 126.90084, "", 0, ""],
+[37.5373, 126.90395, "", 0, ""],
+[37.51505, 126.89374, "", 0, ""],
+[37.54081, 127.06898, "", 0, ""],
+[37.58006, 127.09521, "", 0, ""],
+[37.58449, 126.97698, "", 0, ""],
+[37.58397, 126.97897, "", 0, ""],
+[37.55713, 126.92592, "", 0, ""],
+[37.57206, 126.92329, "", 0, ""],
+[37.53456, 126.87709, "", 0, ""],
+[37.56913, 126.96916, "", 0, ""],
+[37.56876, 126.96887, "", 0, ""],
+[37.5688, 126.96858, "", 0, ""],
+[37.5688, 126.9933, "", 0, ""],
+[37.48688, 127.01369, "", 0, ""],
+[37.56445, 126.98194, "", 0, ""],
+[37.57878, 126.98043, "", 0, ""],
+[37.57905, 126.98429, "", 0, "Tu-Sa 10:00-17:00"],
+[37.57954, 126.98344, "", 0, "Mo-Su 07:30-21:00"],
+[37.58009, 126.98483, "", 0, "24/7"],
+[37.55644, 126.92902, "", 0, ""],
+[37.50634, 126.89708, "", 0, "24/7"],
+[37.57141, 126.99581, "", 0, ""],
+[37.57273, 126.88711, "", 0, ""],
+[37.5734, 126.88431, "", 0, ""],
+[37.56803, 126.89174, "", 0, ""],
+[37.52674, 127.02122, "", 0, ""],
+[37.52692, 127.02533, "", 0, ""],
+[37.52307, 126.98055, "", 0, ""],
+[37.61803, 126.99761, "", 0, ""],
+[37.57806, 126.98955, "", 0, ""],
+[37.51505, 127.0578, "", 0, ""],
+[37.47235, 126.99344, "", 0, ""],
+[37.5926, 127.03968, "", 0, ""],
+[37.56747, 126.99487, "", 0, ""],
+[37.56056, 126.93781, "", 0, ""],
+[37.5728, 126.9404, "", 0, ""],
+[37.56296, 126.93415, "대운동장 화장실", 0, "24/7"],
+[37.55102, 126.99829, "", 0, ""],
+[37.52324, 126.91882, "", 0, ""],
+[37.52681, 126.92229, "", 0, ""],
+[37.52805, 126.9243, "", 0, ""],
+[37.52425, 126.92091, "", 0, ""],
+[37.53316, 126.92298, "", 0, ""],
+[37.57483, 127.07902, "", 0, ""],
+[37.52508, 126.93765, "", 0, ""],
+[37.53081, 126.92735, "", 0, ""],
+[37.52495, 126.93752, "", 0, ""],
+[37.56917, 127.07641, "", 0, ""],
+[37.53022, 126.92552, "", 0, ""],
+[37.52772, 126.92625, "", 0, ""],
+[37.5259, 126.92094, "", 0, ""],
+[37.5964, 126.93469, "백련공원 화장실", 0, ""],
+[37.60097, 126.93577, "", 0, ""],
+[37.57478, 126.98558, "", 0, ""],
+[37.55975, 126.93444, "", 0, ""],
+[37.52521, 126.89518, "", 0, ""],
+[37.49896, 126.96235, "", 0, ""],
+[37.49647, 126.97918, "", 0, ""],
+[37.49909, 126.98431, "이수교 화장실", 0, ""],
+[37.52191, 126.91633, "", 0, ""],
+[37.5175, 126.95775, "", 0, ""],
+[37.51757, 126.95783, "", 0, ""],
+[37.53476, 126.98664, "", 0, ""],
+[37.5669, 127.01058, "", 0, ""],
+[37.56607, 127.00787, "", 0, ""],
+[37.52963, 126.89806, "", 0, ""],
+[37.57369, 127.01744, "", 0, ""],
+[37.5305, 126.92952, "", 0, ""],
+[37.56443, 127.00632, "", 0, ""],
+[37.49368, 126.91926, "", 0, ""],
+[37.54223, 127.02846, "", 0, ""],
+[37.5676, 127.07791, "", 0, ""],
+[37.56525, 127.07656, "", 0, ""],
+[37.54824, 126.92016, "", 0, ""],
+[37.57284, 127.07996, "", 0, ""],
+[37.52411, 127.03611, "", 0, ""],
+[37.52736, 126.93469, "", 0, ""],
+[37.52177, 126.96026, "", 0, ""],
+[37.5162, 126.98722, "", 0, ""],
+[37.5158, 126.98361, "", 0, ""],
+[37.57846, 127.02162, "", 0, "Mo-Su 07:00-21:00"],
+[37.56767, 126.98536, "", 0, ""],
+[37.60296, 127.06752, "", 0, ""],
+[37.56271, 126.9371, "백양누리 화장실 (지하 1층)", 0, "08:00-23:50"],
+[37.56535, 126.93954, "", 0, ""],
+[37.56589, 126.93985, "", 0, ""],
+[37.56587, 126.94013, "", 0, ""],
+[37.56156, 126.93648, "", 0, ""],
+[37.56609, 126.98318, "", 0, ""],
+[37.56445, 126.93776, "", 0, ""],
+[37.56366, 126.93861, "", 0, ""],
+[37.61997, 127.054, "", 0, ""],
+[37.58426, 127.07534, "", 0, ""],
+[37.56502, 127.0759, "", 0, ""],
+[37.601, 127.07313, "", 0, ""],
+[37.60693, 127.07261, "", 0, ""],
+[37.49226, 127.08317, "", 0, ""],
+[37.47454, 126.8701, "", 0, ""],
+[37.60138, 127.03915, "", 0, ""],
+[37.6072, 127.07061, "", 0, ""],
+[37.54902, 127.05971, "", 0, ""],
+[37.55578, 127.06961, "", 0, ""],
+[37.55457, 127.05068, "", 0, ""],
+[37.55181, 127.04911, "", 0, ""],
+[37.61803, 127.07785, "", 0, ""],
+[37.60967, 126.95644, "", 0, ""],
+[37.5805, 127.05462, "", 0, ""],
+[37.60255, 127.07144, "", 0, ""],
+[37.60505, 127.07349, "", 0, ""],
+[37.60243, 127.07417, "", 0, ""],
+[37.61553, 127.07344, "", 0, ""],
+[37.56385, 126.98704, "", 0, ""],
+[37.51639, 127.01987, "", 0, ""],
+[37.54135, 127.03986, "", 0, ""],
+[37.54128, 127.04006, "", 0, ""],
+[37.51096, 127.06045, "", 0, ""],
+[37.56998, 126.9952, "", 0, ""],
+[37.54617, 127.05821, "", 0, ""],
+[37.54436, 127.05684, "", 0, ""],
+[37.56415, 126.93649, "", 0, ""],
+[37.59277, 126.91085, "", 0, ""],
+[37.55691, 126.93654, "현대백화점 지하 1층 화장실", 0, ""],
+[37.55529, 126.93759, "신촌역 화장실 (지하)", 0, ""],
+[37.58249, 126.98612, "", 0, ""],
+[37.58273, 126.98576, "", 0, ""],
+[37.58216, 126.98571, "", 0, ""],
+[37.58274, 126.98576, "", 0, ""],
+[37.57664, 126.9852, "", 0, ""],
+[37.56229, 126.93598, "", 0, ""],
+[37.60041, 127.0577, "", 0, ""],
+[37.53689, 126.97878, "", 0, ""],
+[37.55504, 126.98051, "", 0, ""],
+[37.55445, 126.92267, "", 0, ""],
+[37.54821, 126.98454, "", 0, ""],
+[37.53436, 126.97564, "", 0, ""],
+[37.54581, 127.00865, "", 0, ""],
+[37.54507, 126.94648, "", 0, ""],
+[37.58764, 127.07331, "", 0, ""],
+[37.54414, 126.87744, "", 0, ""],
+[37.52071, 126.96318, "", 0, ""],
+[37.57494, 127.07901, "", 0, ""],
+[37.60551, 127.07299, "", 0, ""],
+[37.53417, 127.08216, "자마장공원 화장실", 0, ""],
+[37.55477, 127.0171, "", 0, ""],
+[37.55046, 127.01372, "", 0, ""],
+[37.5463, 127.00298, "", 0, ""],
+[37.55448, 126.99269, "", 0, ""],
+[37.58649, 126.96201, "", 0, ""],
+[37.59555, 127.03615, "", 0, ""],
+[37.56236, 126.9855, "", 0, ""],
+[37.51961, 126.87767, "", 0, "24/7"],
+[37.51835, 126.87777, "", 0, "24/7"],
+[37.57207, 126.95896, "", 0, ""],
+[37.57011, 126.94734, "", 0, ""],
+[37.56643, 126.97838, "", 0, ""],
+[37.57966, 126.9381, "안산근린공원 화장실", 0, ""],
+[37.58122, 126.93725, "", 0, ""],
+[37.59175, 126.96356, "", 0, ""],
+[37.58029, 127.02305, "", 0, ""],
+[37.58936, 126.98409, "", 0, ""],
+[37.57019, 127.00186, "", 0, ""],
+[37.4913, 127.00003, "", 0, ""],
+[37.57488, 127.0093, "", 0, "Mo-Sa 07:00-18:00"],
+[37.48418, 127.00083, "", 0, ""],
+[37.60413, 127.05972, "", 0, ""],
+[37.55405, 126.97116, "", 0, ""],
+[37.57456, 126.98358, "", 0, ""],
+[37.54189, 126.99722, "", 0, ""],
+[37.47856, 127.074, "", 0, ""],
+[37.47145, 127.00237, "", 0, ""],
+[37.49831, 126.87133, "", 0, ""],
+[37.54358, 127.05253, "Toilet", 0, ""],
+[37.5445, 127.05263, "Toilet", 0, ""],
+[37.56388, 126.93708, "중도 남자화장실", 0, ""],
+[37.56378, 126.93583, "신중도 1층 남자화장실", 0, ""],
+[37.56422, 126.93599, "신중도 1층 여자화장실", 0, ""],
+[37.56423, 126.936, "신중도 2층 여자화장실", 0, ""],
+[37.56424, 126.936, "신중도 3층 여자화장실", 0, ""],
+[37.56376, 126.93583, "신중도 3층 남자화장실", 0, ""],
+[37.56425, 126.936, "신중도 4층 여자화장실", 0, ""],
+[37.56375, 126.93582, "신중도 4층 남자화장실", 0, ""],
+[37.56365, 126.93691, "지하 1층 여자화장실", 0, ""],
+[37.56362, 126.9369, "지하 1층 남자화장실", 0, ""],
+[37.54311, 127.01719, "", 0, ""],
+[37.54811, 127.02962, "화장실", 0, ""],
+[37.53027, 127.06654, "", 0, ""],
+[37.52834, 127.07397, "", 0, ""],
+[37.52717, 127.08064, "", 0, ""],
+[37.52777, 127.07776, "", 0, ""],
+[37.53225, 127.06054, "", 0, ""],
+[37.52831, 127.07472, "", 0, ""],
+[37.53011, 127.06907, "", 0, ""],
+[37.52996, 127.06908, "", 0, ""],
+[37.53011, 127.06646, "", 0, ""],
+[37.55218, 126.92298, "", 0, ""],
+[37.57853, 126.97515, "", 0, ""],
+[37.5515, 126.99041, "남산공원 화장실", 0, "24/7"],
+[37.57058, 126.98802, "", 0, ""],
+[37.55028, 126.90839, "", 0, ""],
+[37.57272, 127.01877, "", 0, ""],
+[37.55344, 126.89779, "", 0, ""],
+[37.55811, 126.99345, "", 0, ""],
+[37.55942, 126.99313, "", 0, ""],
+[37.47077, 127.03657, "", 0, ""],
+[37.52324, 126.91882, "여의도공원 제1교육장", 0, ""],
+[37.58039, 126.9765, "", 0, ""],
+[37.58189, 126.97388, "", 0, ""],
+[37.57788, 126.97866, "", 0, ""],
+[37.57609, 126.95545, "독립공원 공중화장실", 0, ""],
+[37.61742, 126.91318, "", 0, ""],
+[37.60406, 126.92757, "", 0, ""],
+[37.49639, 127.00354, "", 0, ""],
+[37.58302, 126.90662, "", 0, ""],
+[37.54451, 127.05241, "", 0, ""],
+[37.53144, 127.06324, "", 0, ""],
+[37.53311, 127.07816, "", 0, ""],
+[37.6046, 127.05776, "", 0, ""],
+[37.57462, 126.97838, "", 0, ""],
+[37.51306, 127.00234, "", 0, ""],
+[37.50877, 126.99425, "", 0, ""],
+[37.55321, 126.87816, "", 0, ""],
+[37.47978, 126.93708, "", 0, ""],
+[37.54376, 126.88694, "", 0, ""],
+[37.52036, 126.88143, "", 0, ""],
+[37.51303, 126.87586, "", 0, ""],
+[37.57513, 126.95566, "서대문독립공원 화장실", 0, ""],
+[37.57973, 127.00817, "낙산공원 화장실", 0, ""],
+[37.49078, 126.91631, "", 0, ""],
+[37.49104, 126.921, "", 0, ""],
+[37.53888, 126.97725, "", 0, ""],
+[37.50864, 127.0977, "", 0, ""],
+[37.55805, 126.94045, "", 0, ""],
+[37.49546, 126.94072, "", 0, ""],
+[37.55389, 127.05004, "", 0, ""],
+[37.56368, 127.01885, "", 0, ""],
+[37.59605, 126.912, "", 0, ""],
+[37.58904, 127.047, "", 0, ""],
+[37.51555, 126.97696, "", 0, ""],
+[37.55705, 127.0389, "", 0, ""],
+[37.57349, 127.04794, "", 0, ""],
+[37.56555, 127.0317, "", 0, ""],
+[37.56185, 127.03516, "", 0, ""],
+[37.58264, 127.08367, "", 0, ""],
+[37.60212, 126.98117, "", 0, ""],
+[37.5861, 127.07378, "", 0, ""],
+[37.60243, 127.07416, "", 0, ""],
+[37.57025, 126.88406, "", 0, ""],
+[37.57019, 126.88418, "", 0, ""],
+[37.5662, 126.88795, "", 0, ""],
+[37.56628, 126.88806, "", 0, ""],
+[37.56859, 126.88762, "", 0, ""],
+[37.5685, 126.88767, "", 0, ""],
+[37.54262, 127.06699, "", 0, ""],
+[37.59194, 126.91405, "", 0, ""],
+[37.4916, 126.91792, "", 0, ""],
+[37.54151, 127.06953, "", 0, ""],
+[37.54638, 127.06809, "", 0, ""],
+[37.57046, 127.00112, "", 0, ""],
+[37.53321, 126.88799, "", 0, ""],
+[37.52989, 127.06635, "", 0, ""],
+[37.57603, 126.98075, "", 0, ""],
+[37.52495, 126.93751, "", 0, ""],
+[37.52507, 126.93766, "", 0, ""],
+[37.52331, 126.93964, "", 0, ""],
+[37.58912, 127.04295, "", 0, ""],
+[37.52813, 126.89071, "", 0, ""],
+[37.57825, 126.99284, "", 0, ""],
+[37.53311, 126.92296, "", 0, ""],
+[37.57153, 126.98727, "", 0, ""],
+[37.5025, 127.03041, "역삼문화공원화장실", 0, ""],
+[37.49795, 126.92204, "", 0, ""],
+[37.51926, 126.9416, "", 0, ""],
+[37.57776, 126.96891, "", 0, ""],
+[37.58178, 126.96957, "", 0, ""],
+[37.57051, 126.94606, "공중화장실", 0, ""],
+[37.50399, 126.97748, "Parking lot restroom", 0, ""],
+[37.55976, 126.93444, "", 0, ""],
+[37.5305, 126.92952, "", 0, ""],
+[37.53064, 126.92973, "", 0, ""],
+[37.53082, 126.92735, "", 0, ""],
+[37.53071, 126.92754, "", 0, ""],
+[37.53427, 126.91849, "", 0, ""],
+[37.53481, 126.91553, "", 0, ""],
+[37.54581, 127.00866, "", 0, ""],
+[37.58218, 126.97809, "", 0, ""],
+[37.49999, 126.99563, "", 0, ""],
+[37.4992, 126.94794, "", 0, ""],
+[37.52422, 126.9209, "", 0, ""],
+[37.52478, 126.91895, "", 0, ""],
+[37.49229, 127.0832, "", 0, ""],
+[37.54453, 127.03763, "수변화장실", 0, ""],
+[37.57646, 126.93706, "", 0, ""],
+[37.52071, 126.96318, "", 0, ""],
+[37.59288, 126.96685, "마지막 화장실", 0, ""],
+[37.55046, 127.01371, "", 0, ""],
+[37.55475, 127.01709, "", 0, ""],
+[37.5463, 127.00298, "응봉공원 테니스장 하단 화장실", 0, ""],
+[37.55103, 126.99827, "", 0, ""],
+[37.55461, 126.99988, "남산공원 석호정 화장실", 0, ""],
+[37.58867, 126.96625, "", 0, ""],
+[37.57885, 126.96342, "", 0, ""],
+[37.57968, 126.96405, "", 0, ""],
+[37.58263, 126.96291, "", 0, ""],
+[37.58333, 126.96481, "", 0, ""],
+[37.54654, 127.00445, "한남테니스장 화장실", 0, ""],
+[37.59104, 126.96624, "", 0, ""],
+[37.58949, 126.96549, "청운화장실", 0, ""],
+[37.57751, 126.96116, "", 0, ""],
+[37.5779, 126.95636, "", 0, ""],
+[37.54424, 126.99664, "", 0, ""],
+[37.55367, 126.98314, "", 0, ""],
+[37.59555, 126.97548, "", 0, ""],
+[37.54518, 127.02037, "달맞이공원 공중화장실", 0, ""],
+[37.59628, 126.97283, "", 0, ""],
+[37.54637, 126.87966, "", 0, ""],
+[37.57831, 126.9601, "", 0, ""],
+[37.58136, 126.95432, "청구 화장실", 0, ""],
+[37.58555, 126.95261, "", 0, ""],
+[37.58476, 126.95267, "", 0, ""],
+[37.59072, 126.95043, "", 0, ""],
+[37.58978, 126.95373, "", 0, ""],
+[37.59415, 126.95186, "", 0, ""],
+[37.59094, 126.95394, "", 0, ""],
+[37.56697, 126.95237, "", 0, ""],
+[37.56889, 126.95482, "능안전 전망대 화장실", 0, ""],
+[37.57045, 126.95387, "뜨란채 화장실", 0, ""],
+[37.57297, 126.95305, "현저동 화장실", 0, ""],
+[37.57156, 126.94692, "봉원2 공중화장실", 0, ""],
+[37.55168, 127.01718, "", 0, ""],
+[37.57484, 126.9435, "무악정 화장실", 0, ""],
+[37.57729, 126.95031, "북카페 화장실", 0, ""],
+[37.57096, 126.94178, "안산연세화장실", 0, ""],
+[37.57629, 126.94091, "메타세쿼이아길 화장실", 0, ""],
+[37.57751, 126.9396, "안산공원화장실", 0, ""],
+[37.58118, 126.94364, "너와집 쉼터 화장실", 0, ""],
+[37.59163, 126.98172, "마지막 화장실", 0, ""],
+[37.58805, 126.98417, "", 0, ""],
+[37.55306, 127.01723, "", 0, ""],
+[37.59614, 126.98349, "", 0, ""],
+[37.47766, 127.07566, "", 0, ""],
+[37.47007, 127.03641, "관리동 화장실", 0, ""],
+[37.47591, 127.00584, "", 0, ""],
+[37.47443, 127.00374, "", 0, ""],
+[37.47296, 126.87972, "", 0, ""],
+[37.47731, 126.87673, "", 0, ""],
+[37.48353, 126.87376, "", 0, ""],
+[37.48928, 126.8722, "", 0, ""],
+[37.4956, 126.87107, "", 0, ""],
+[37.49967, 126.87168, "", 0, ""],
+[37.50498, 126.87363, "안양천가족화장실", 0, ""],
+[37.50523, 126.87372, "", 0, ""],
+[37.52664, 126.8835, "", 0, ""],
+[37.52991, 126.88904, "", 0, ""],
+[37.5357, 126.89126, "", 0, ""],
+[37.54033, 126.88887, "", 0, ""],
+[37.54487, 126.88622, "", 0, ""],
+[37.56364, 126.93689, "여자화장실", 0, ""],
+[37.56366, 126.93689, "중도 1층 여자화장실", 0, ""],
+[37.56363, 126.93688, "중도 1층 남자화장실", 0, ""],
+[37.56423, 126.93593, "", 0, ""],
+[37.56425, 126.93594, "", 0, ""],
+[37.56374, 126.93577, "", 0, ""],
+[37.56371, 126.93576, "", 0, ""]
+];
+
+</script>
+<script>
+const $ = (s, e = document) => e.querySelector(s);
+const TRUST = { 3: "高", 2: "中", 1: "低", 0: "没有帖子" };
+const TAX = { yes: "可退税，店内即时退", part: "部分分店可即时退税", listed: "登记为退税店，当场退未确认", ask: "退税未确认，请问店员" };
+// 每类一块布：淡紫、淡绿、淡蓝的碎花、波点、格子
+const CLOTH = {
+  food: { bg: "#e3f1e6", a: "#a6cfb2", b: "#fff", c: "#c6b5e6", dot: "#4f9270" },
+  cafe: { bg: "#ece6f7", a: "#c3b1e6", b: "#fff", c: "#a9d3b8", dot: "#8468c4" },
+  sweet: { bg: "#f3eaf8", a: "#d6b6e2", b: "#fff", c: "#b3cdf0", dot: "#a865b8" },
+  shop: { bg: "#e1edfa", a: "#a5c6ec", b: "#fff", c: "#c9b8ea", dot: "#4d85c4" },
+  maker: { bg: "#e2f2ee", a: "#9ed2c4", b: "#fff", c: "#adc4ee", dot: "#3b9080" },
+  photo: { bg: "#e7e8fa", a: "#b0b5ec", b: "#fff", c: "#b9dcc6", dot: "#656dc8" },
+  play: { bg: "#e0f1f6", a: "#9fd0de", b: "#fff", c: "#cdbbea", dot: "#3b8aa3" },
+};
+const KINDS = ["floral", "dots", "sprig", "gingham", "daisy"];
+const flower = (x, y, s, petal, eye, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${[0, 72, 144, 216, 288].map(t => `<ellipse cy="-4.6" rx="3" ry="4.2" transform="rotate(${t})" fill="${petal}"/>`).join("")}<circle r="2.1" fill="${eye}"/></g>`;
+const leaf = (x, y, r, f) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0Q4 -4 9 0Q4 4 0 0" fill="${f}"/>`;
+const TILE = {
+  floral: k => [64, flower(15, 16, 1.15, k.a, "#fff8d8", 10) + leaf(22, 22, 40, "#a8cfb3") + leaf(7, 24, 130, "#a8cfb3") + flower(47, 46, 1, k.b, "#f3dc92", 40) + leaf(53, 40, -40, "#a8cfb3") + flower(48, 13, .7, k.c, "#fff", 20) + flower(16, 49, .7, k.c, "#fff", 60) + `<circle cx="32" cy="32" r="1.6" fill="${k.a}"/><circle cx="2" cy="2" r="1.6" fill="${k.a}"/>`],
+  dots: k => [26, `<circle cx="6.5" cy="6.5" r="3.6" fill="${k.b}"/><circle cx="19.5" cy="19.5" r="3.6" fill="${k.b}"/>`],
+  sprig: k => [56, `<g fill="none" stroke="#9cc7a9" stroke-width="1.3" stroke-linecap="round"><path d="M14 28Q15 18 20 10"/><path d="M42 54Q41 44 36 37"/></g>` + leaf(15, 21, -150, "#a8cfb3") + leaf(16, 18, 10, "#a8cfb3") + leaf(41, 47, -10, "#a8cfb3") + flower(21, 8, .75, k.a, "#fff") + flower(35, 35, .75, k.c, "#fff", 30) + `<circle cx="44" cy="12" r="2" fill="${k.b}"/><circle cx="12" cy="44" r="2" fill="${k.b}"/>`],
+  gingham: k => [24, `<rect width="12" height="24" fill="${k.a}" opacity=".38"/><rect width="24" height="12" fill="${k.a}" opacity=".38"/>`],
+  daisy: k => [48, flower(12, 12, .95, k.b, "#f3dc92") + flower(36, 36, .95, k.b, "#f3dc92", 36) + `<circle cx="36" cy="12" r="2.6" fill="${k.a}"/><circle cx="12" cy="36" r="2.6" fill="${k.c}"/>`],
+};
+$("#defs").innerHTML = Object.entries(CLOTH).map(([c, k]) => KINDS.map(n => { const [s, g] = TILE[n](k); return `<pattern id="${c}-${n}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${k.bg}"/>${g}</pattern>`; }).join("")).join("");
+
+const store = {
+  get() { try { return new Set(JSON.parse(localStorage.getItem("seoul-fav") || "[]")); } catch { return new Set(); } },
+  set(s) { try { localStorage.setItem("seoul-fav", JSON.stringify([...s])); } catch {} },
+};
+let favs = store.get();
+const st = { cat: "all", sub: "all", area: "all", n: 24, feel: "all" };
+
+const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 韩国日期
+for (let i = PLACES.length - 1; i >= 0; i--) {
+  const p = PLACES[i];
+  if (p.until && p.until < today) PLACES.splice(i, 1);
+  else if (p.show && p.show.until >= today) { p.rec = p.show.rec; p.note = p.show.note + p.note; }
+}
+
+let start = STARTS[0];
+try { start = STARTS.find(s => s.id === localStorage.getItem("seoul-start")) || start; } catch {}
+function dist(p) {
+  const R = 6371000, r = Math.PI / 180;
+  const a = Math.sin((p.lat - start.lat) * r / 2) ** 2 +
+    Math.cos(start.lat * r) * Math.cos(p.lat * r) * Math.sin((p.lng - start.lng) * r / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+const AREAS = ["新村·梨大", "弘大", "延南洞", "延禧洞", "望远", "安国·光化门", "明洞·市厅", "圣水", "建大", "东大门", "汝矣岛·文来", "龙山·汉南", "江南", "诚信女大", "江陵（首尔以外）", "其他"];
+function areaOf(p) {
+  const t = p.addr;
+  if (t.includes("성동구")) return "圣水";
+  if (t.includes("종로구")) return "安国·光化门";
+  if (t.includes("영등포구")) return "汝矣岛·文来";
+  if (t.includes("용산구")) return "龙山·汉南";
+  if (t.includes("강남구")) return "江南";
+  if (t.includes("성북구")) return "诚信女大";
+  if (t.includes("중구")) return "明洞·市厅";
+  if (t.includes("서대문구")) return /연희|증가로|성산로/.test(t) ? "延禧洞" : "新村·梨大";
+  if (t.includes("마포구")) return p.lng > 126.935 ? "新村·梨大" : p.lat > 37.5605 ? "延南洞" : "弘大";
+  return "其他";
+}
+PLACES.forEach(p => { p.a = p.a || areaOf(p); p.mine = !!p.saved || p.p.some(k => POSTS[k].mine); });
+const measure = () => PLACES.forEach(p => { p.d = dist(p); p.walk = Math.max(1, Math.round(p.d * 1.3 / 70)); });
+measure();
+
+const cat = id => CATS.find(c => c.id === id);
+const km = p => (p.approx ? "约 " : "") + (p.d < 1000 ? Math.round(p.d / 10) * 10 + " 米" : (p.d / 1000).toFixed(1) + " 公里");
+const way = p => p.d > 50000 ? "要坐火车" : p.walk > 45 ? "建议搭地铁" : `步行约 ${p.walk} 分钟`;
+const rate = p => p.r ? `<strong>★ ${p.r.toFixed(1)}</strong>（${p.n.toLocaleString()} 条${p.n < 20 ? "，偏少" : ""}）` : "Google 评分未查到";
+const mapUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.ko + " " + p.addr);
+const dirUrl = p => "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(start.ko || start.lat + "," + start.lng) + "&destination=" + encodeURIComponent(p.addr);
+const picUrl = p => "https://www.google.com/search?udm=2&q=" + encodeURIComponent(p.ko);
+const postUrl = k => POSTS[k].xhs ? `https://www.rednote.com/discovery/item/${POSTS[k].xhs}` : `https://www.threads.com/@${POSTS[k].u}/post/${POSTS[k].id}`;
+const embed = p => p.p.find(k => !POSTS[k].xhs); // 小红书不能嵌入，只给链接
+const taxed = p => p.c === "shop" || p.c === "maker";
+
+function cloth(p) {
+  let h = 7; for (const ch of p.ko) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#${p.c}-${KINDS[h % KINDS.length]})"/></svg>`;
+}
+
+function favBtn(i) {
+  const on = favs.has(PLACES[i].ko);
+  return `<button class="fav" data-fav="${i}" aria-pressed="${on}" aria-label="收藏${PLACES[i].zh}">${on ? "♥" : "♡"}</button>`;
+}
+
+function card(p) {
+  const i = PLACES.indexOf(p);
+  const cover = $("#fPhoto").checked && embed(p)
+    ? `<iframe class="ph" loading="lazy" src="${postUrl(embed(p))}/embed" title="${p.zh}的原帖"></iframe>`
+    : `<button class="cover" data-open="${i}" aria-label="${p.zh}详情">${cloth(p)}<b lang="ko">${p.ko}</b></button>`;
+  return `<article class="card c-${p.c}">${cover}<div class="in">
+    <div class="row"><span class="kind">${cat(p.c).zh}${p.s ? " / " + p.s : ""}</span><span class="kind">${p.a}，${km(p)}</span></div>
+    <h3>${p.zh}</h3>
+    <div class="meta"><span>${rate(p)}</span><span>${way(p)}</span></div>
+    <p class="rec">${p.rec.join("、")}</p>${p.more ? `<p class="kind">还有 ${p.more.length} 家分店，见详情</p>` : ""}
+    <div class="badges">${p.mine ? `<span class="mine">站长收藏</span>` : ""}${p.until ? `<span class="till">限时，到 ${p.until}</span>` : ""}${p.t ? `<span class="t${p.t}">可信度 ${TRUST[p.t]}</span>` : ""}${taxed(p) ? `<span>${TAX[p.tax]}</span>` : ""}</div>
+    <div class="acts"><button class="link" data-open="${i}">详情</button><a href="${picUrl(p)}" target="_blank" rel="noopener">照片</a><a href="${mapUrl(p)}" target="_blank" rel="noopener">地图</a>${p.p.length ? `<a href="${postUrl(p.p[0])}" target="_blank" rel="noopener">原帖</a>` : ""}${favBtn(i)}</div>
+  </div></article>`;
+}
+
+function visible() {
+  const q = $("#q").value.trim().toLowerCase();
+  const out = PLACES.filter(p =>
+    (st.cat === "all" || p.c === st.cat) && (st.sub === "all" || p.s === st.sub) &&
+    (st.area === "all" || p.a === st.area) &&
+    (p.c !== "photo" || q || $("#fFav").checked || $("#fMine").checked) && // 人生四格有自己的专区
+    (!$("#fTrust").checked || p.t === 3) &&
+    (!$("#fTax").checked || ["yes", "part", "listed"].includes(p.tax)) &&
+    (!$("#fMine").checked || p.mine) &&
+    (!$("#fFav").checked || favs.has(p.ko)) &&
+    (!q || [p.zh, p.ko, p.s, p.note, p.addr, p.azh, p.a, cat(p.c).zh, ...p.rec].join(" ").toLowerCase().includes(q)));
+  const s = $("#sort").value;
+  return out.sort((a, b) => s === "r" ? (b.r || 0) - (a.r || 0) || (b.n || 0) - (a.n || 0) : s === "t" ? b.t - a.t || a.d - b.d : a.d - b.d);
+}
+
+function renderNav() {
+  const btn = (id, label, n, on, k) => `<button class="c-${id}" data-${k}="${id}" aria-pressed="${on}">${label}<small>${n}</small></button>`;
+  $("#cats").innerHTML = btn("all", "全部", PLACES.filter(p => p.c !== "photo").length, st.cat === "all", "cat") +
+    CATS.filter(c => c.id !== "photo").map(c => btn(c.id, c.zh, PLACES.filter(p => p.c === c.id).length, st.cat === c.id, "cat")).join("");
+  const inCat = PLACES.filter(p => p.c === st.cat && p.s), subs = [...new Set(inCat.map(p => p.s))];
+  $("#subs").hidden = !subs.length;
+  $("#subs").innerHTML = subs.length ? btn("all", "全部商品", inCat.length, st.sub === "all", "sub") +
+    subs.map(s => btn(s, s, inCat.filter(p => p.s === s).length, st.sub === s, "sub")).join("") : "";
+}
+
+function render() {
+  const v = visible();
+  $("#grid").innerHTML = v.length ? v.slice(0, st.n).map(card).join("") + (v.length > st.n ? `<button class="more" data-more>再看 ${Math.min(24, v.length - st.n)} 家</button>` : "") : `<p class="empty">没有符合的店。<button class="link" data-reset>清除筛选</button></p>`;
+  $("#count").textContent = `${v.length} 处，从${start.zh}算距离`;
+  document.querySelectorAll(".dot").forEach(d => { const p = PLACES[d.dataset.open]; d.classList.toggle("off", !v.includes(p) && !(p.c === "photo" && st.cat === "all" && st.area === "all")); });
+}
+
+const SPOTS = [["延禧洞", 37.5698, 126.9305], ["延南洞", 37.5665, 126.922], ["弘大", 37.5525, 126.9215], ["新村", 37.5588, 126.9372], ["梨大", 37.5605, 126.9462], ["望远", 37.5575, 126.9062], ["北村", 37.584, 126.9855], ["光化门", 37.572, 126.977], ["明洞", 37.5635, 126.9835], ["圣水", 37.547, 127.0555], ["首尔林", 37.5445, 127.0415]];
+function renderMap() {
+  const S = 150 / 1700; // 1.7 公里 = 150 单位
+  const at = (lat, lng) => [(lng - start.lng) * 111320 * Math.cos(start.lat * Math.PI / 180) * S, -(lat - start.lat) * 111320 * S];
+  let h = `<circle class="hoop" r="166"/><circle class="linen" r="158" fill="url(#play-dots)"/>`;
+  h += [500, 1000, 1500].map(m => `<circle class="ring" r="${m * S}"/><text x="${m * S * .707}" y="${m * S * .707 + 3}" text-anchor="middle">${m < 1000 ? m + "米" : m / 1000 + "公里"}</text>`).join("");
+  PLACES.forEach((p, i) => {
+    const [x, y] = at(p.lat, p.lng);
+    if (Math.hypot(x, y) > 150) return;
+    h += `<circle class="dot" tabindex="0" role="button" aria-label="${p.zh}" data-open="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${CLOTH[p.c].dot}"/>`;
+  });
+  SPOTS.forEach(([n, la, ln]) => { const [x, y] = at(la, ln); if (Math.hypot(x, y) < 140 && Math.hypot(x, y) > 56) h += `<text class="area" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle">${n}</text>`; });
+  h += flower(0, 0, 1.5, "#7461ad", "#fff3c4") + `<text class="here" y="21" text-anchor="middle">${start.zh}</text>`;
+  $("#map").innerHTML = h;
+}
+const mapSay = e => { const d = e.target.closest?.(".dot"); $("#mapcap").textContent = d ? `${PLACES[d.dataset.open].zh}，${km(PLACES[d.dataset.open])}` : "点一颗小圆点，看看是哪家店"; };
+["mouseover", "focusin", "mouseleave"].forEach(n => $("#map").addEventListener(n, mapSay));
+
+function setStart(s) { start = s; measure(); renderMap(); render(); renderPhoto(); renderWc(); W.forEach(deal); }
+function locate() {
+  const back = t => { $("#start").value = start.id; toast(t); };
+  if (!navigator.geolocation) return back("这个浏览器不能定位");
+  toast("正在找你的位置");
+  navigator.geolocation.getCurrentPosition(g => {
+    const { latitude: lat, longitude: lng } = g.coords;
+    if (Math.abs(lat - 37.56) > .4 || Math.abs(lng - 126.98) > .5) return back("你现在不在首尔，先选一个地铁站吧");
+    setStart({ id: "me", zh: "你的位置", lat, lng }); $("#start").value = "me"; toast("已按你的位置重新排列");
+  }, () => back("没拿到位置，先选一个地铁站吧"), { enableHighAccuracy: true, timeout: 12000 });
+}
+$("#start").innerHTML = STARTS.map(s => `<option value="${s.id}">${s.zh}</option>`).join("") + `<option value="me">我现在的位置</option>`;
+$("#start").value = start.id;
+$("#start").addEventListener("change", e => {
+  const s = STARTS.find(x => x.id === e.target.value);
+  if (s) { try { localStorage.setItem("seoul-start", s.id); } catch {} return setStart(s); }
+  locate();
+});
+
+function open(i) {
+  const p = PLACES[i];
+  $("#dbody").innerHTML = `<div class="d-top">${cloth(p)}<button class="x" data-close aria-label="关闭">×</button></div><div class="d-in">
+    <div class="row"><span class="kind">${cat(p.c).zh}${p.s ? " / " + p.s : ""}</span>${favBtn(i)}</div>
+    <h2 id="dt">${p.zh}</h2><p class="kn" lang="ko">${p.ko}</p>
+    <dl>
+      <dt>评分</dt><dd>${rate(p)}${p.rn ? `<br><span class="small">${p.rn}</span>` : ""}</dd>
+      <dt>${taxed(p) ? "买什么" : "推荐"}</dt><dd>${p.rec.join("、")}</dd>
+      <dt>地区</dt><dd>${p.a}</dd>
+      <dt>距离</dt><dd>${km(p)}（直线），${way(p)}</dd>
+      <dt>韩文地址</dt><dd><span lang="ko">${p.addr}</span> <button class="link" data-copy="${i}">复制</button></dd>
+      <dt>中文地址</dt><dd>${p.azh}</dd>
+      ${p.more ? `<dt>其他分店</dt><dd>${p.more.map(b => `<a href="${mapUrl(b)}" target="_blank" rel="noopener">${b.zh}</a><br><span class="small" lang="ko">${b.addr}</span>`).join("<br>")}</dd>` : ""}
+      ${p.hours ? `<dt>时间</dt><dd>${p.hours}</dd>` : ""}
+      ${taxed(p) ? `<dt>退税</dt><dd>${TAX[p.tax]}</dd>` : ""}
+      <dt>提醒</dt><dd>${p.note}</dd>
+    </dl>
+    <a class="go" href="${mapUrl(p)}" target="_blank" rel="noopener">在 Google Maps 打开</a>
+    <p style="text-align:center;margin-top:8px"><a href="${dirUrl(p)}" target="_blank" rel="noopener">从${start.zh}出发的路线</a></p>
+    <h3 class="t${p.t}">推荐可信度：${TRUST[p.t]}</h3><ul>${p.why.map(w => `<li>${w}</li>`).join("")}</ul>
+    <h3>${p.p.length ? "原帖与照片" : "照片"}</h3>
+    ${p.p.map(k => `<div class="src"><a href="${postUrl(k)}" target="_blank" rel="noopener">${POSTS[k].xhs ? "小红书 " : "@"}${POSTS[k].u}，打开原帖</a><span class="kind">${POSTS[k].d}${POSTS[k].stats ? "，" + POSTS[k].stats : ""}</span></div>${POSTS[k].xhs ? "" : `<iframe loading="lazy" src="${postUrl(k)}/embed" title="@${POSTS[k].u} 的帖子"></iframe>`}`).join("<br>")}
+    <p class="small">${embed(p) ? "加载要等几秒，有些原帖只有文字。也可以" : "可以"}<a href="${picUrl(p)}" target="_blank" rel="noopener">在 Google 图片看店家照片</a>。</p>
+  </div>`;
+  const d = $("#dlg"); if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1600); }
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-open],[data-cat],[data-sub],[data-fav],[data-copy],[data-close],[data-reset],[data-more],[data-feel],[data-spin],[data-deal],[data-me],[data-wc]");
+  if (e.target === $("#dlg")) return $("#dlg").close();
+  if (!t) return;
+  const d = t.dataset;
+  if (d.fav !== undefined) {
+    const k = PLACES[d.fav].ko; favs.has(k) ? favs.delete(k) : favs.add(k); store.set(favs);
+    document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b => { b.setAttribute("aria-pressed", favs.has(k)); b.textContent = favs.has(k) ? "♥" : "♡"; });
+    if ($("#fFav").checked) render();
+  } else if (d.open !== undefined) open(+d.open);
+  else if (d.more !== undefined) { st.n += 24; render(); }
+  else if (d.feel) { st.feel = d.feel; renderPhoto(); }
+  else if (d.spin !== undefined) spin(W[d.spin]);
+  else if (d.deal !== undefined) deal(W[d.deal]);
+  else if (d.me !== undefined) locate();
+  else if (d.wc !== undefined) { wcN += 6; renderWc(); }
+  else if (d.cat) { st.n = 24; st.cat = d.cat; st.sub = "all"; renderNav(); render(); }
+  else if (d.sub) { st.n = 24; st.sub = d.sub; renderNav(); render(); }
+  else if (d.close !== undefined) $("#dlg").close();
+  else if (d.copy !== undefined) {
+    try { await navigator.clipboard.writeText(PLACES[d.copy].addr); toast("韩文地址已复制"); } catch { toast("复制失败，请长按地址选取"); }
+  } else if (d.reset !== undefined) {
+    st.cat = st.sub = st.area = "all"; $("#area").value = "all"; $("#q").value = ""; ["fTrust", "fTax", "fMine", "fFav"].forEach(i => $("#" + i).checked = false); renderNav(); render();
+  }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".dot")) { e.preventDefault(); open(+e.target.dataset.open); } });
+$("#area").innerHTML = `<option value="all">全部地区</option>` + AREAS.map(x => `<option value="${x}">${x}（${PLACES.filter(p => p.a === x && p.c !== "photo").length}）</option>`).join("");
+$("#area").addEventListener("change", e => { st.n = 24; st.area = e.target.value; render(); });
+$("#q").addEventListener("input", () => { st.n = 24; render(); });
+["sort", "fTrust", "fTax", "fMine", "fFav", "fPhoto"].forEach(i => $("#" + i).addEventListener("change", () => { st.n = 24; render(); if (i === "fPhoto") renderPhoto(); }));
+$("#dlg").addEventListener("close", () => { if (!$("#dlg").open) $("#dbody").innerHTML = ""; });
+
+$("#routes").innerHTML = ROUTES.map(r => {
+  const go = r.go.map(k => PLACES.findIndex(p => p.ko === k)).filter(i => i >= 0);
+  return go.length < 2 ? "" : `<div><p class="rk" lang="ko">${r.ko}</p><h3>${r.zh}</h3><ol>${go.map(i => `<li><button data-open="${i}">${PLACES[i].zh}</button></li>`).join("")}</ol><p>${r.tip}</p></div>`;
+}).join("");
+
+// 抽签转盘：从附近的店里挑 8 家
+const W = ["food", "cafe", "sweet"].map((c, i) => ({ c, i, rot: 0, list: [] }));
+const ASK = { food: "吃什么", cafe: "喝什么", sweet: "吃点甜的" };
+const quiet = matchMedia("(prefers-reduced-motion: reduce)");
+function short(s) { let w = 0, o = ""; for (const ch of s) { w += /[\x00-\xff]/.test(ch) ? .56 : 1; if (w > 7) return o.trim() + "…"; o += ch; } return o; }
+function deal(w) {
+  const all = PLACES.filter(p => p.c === w.c && !p.dud).sort((x, y) => x.d - y.d), R = +$("#radius").value;
+  let pool = all.filter(p => p.d <= R);
+  w.far = pool.length < 4; if (w.far) pool = all.slice(0, 6);
+  for (let k = pool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [pool[k], pool[r]] = [pool[r], pool[k]]; }
+  w.list = pool.slice(0, 8); w.rot = 0; w.busy = false; clearTimeout(w.t);
+  const n = w.list.length, A = 2 * Math.PI / n, k = CLOTH[w.c], pt = (r, t) => `${(r * Math.sin(t)).toFixed(2)} ${(-r * Math.cos(t)).toFixed(2)}`;
+  $("#w" + w.i).innerHTML = `<h3>${ASK[w.c]}</h3><div class="wheel"><svg viewBox="-112 -112 224 224" role="img" aria-label="${w.list.map(p => p.zh).join("、")}">
+    <circle r="108" fill="${k.a}"/><circle r="104" fill="#fff"/><g class="turn">${w.list.map((p, x) => `<path d="M0 0L${pt(100, x * A)}A100 100 0 0 1 ${pt(100, (x + 1) * A)}Z" fill="${[k.bg, "#fffeff", k.a + "66"][n % 3 === 1 && x === n - 1 ? 1 : x % 3]}" stroke="#fff" stroke-width="1.5"/><text transform="rotate(${((x + .5) * 360 / n - 90).toFixed(2)}) translate(94 3.4)" text-anchor="end">${short(p.zh)}</text>`).join("")}</g>
+    ${flower(0, 0, 3, k.dot, "#fff3c4")}<path d="M-8 -111L8 -111L0 -93Z" fill="${k.dot}"/></svg></div>
+    <div class="acts"><button class="go" data-spin="${w.i}">抽一家</button><button class="link" data-deal="${w.i}">换一批</button></div>
+    <div class="won" aria-live="polite">${w.far ? `<p class="small">这个范围里店太少，放进了离${start.zh}最近的几家。</p>` : `<p class="small">从${start.zh}附近 ${pool.length} 家里挑了 ${n} 家。</p>`}</div>`;
+}
+function spin(w) {
+  if (w.busy) return; w.busy = true;
+  const n = w.list.length, x = Math.floor(Math.random() * n), p = w.list[x], mid = (x + .5) * 360 / n, still = quiet.matches;
+  w.rot += 1800 + (360 - (w.rot + mid) % 360) % 360;
+  $("#w" + w.i + " .turn").style.transform = `rotate(${w.rot}deg)`;
+  w.t = setTimeout(() => {
+    w.busy = false;
+    $("#w" + w.i + " .won").innerHTML = `<p class="hit">${p.zh}</p><p>${p.rec.slice(0, 3).join("、")}</p><p class="small">${km(p)}，${way(p)}${p.r ? `，★ ${p.r.toFixed(1)}` : ""}${p.hours ? `<br>${p.hours}` : ""}</p><p class="acts"><button class="link" data-open="${PLACES.indexOf(p)}">详情</button><a href="${mapUrl(p)}" target="_blank" rel="noopener">地图</a></p>`;
+  }, still ? 0 : 3300);
+}
+$("#radius").addEventListener("change", () => W.forEach(deal));
+
+// 人生四格专区
+function renderPhoto() {
+  const all = PLACES.filter(p => p.c === "photo").sort((x, y) => x.d - y.d), feels = [...new Set(all.map(p => p.s))];
+  $("#feels").innerHTML = ["all", ...feels].map(f => `<button class="c-photo" data-feel="${f}" aria-pressed="${st.feel === f}">${f === "all" ? "全部" : f}<small>${f === "all" ? all.length : all.filter(p => p.s === f).length}</small></button>`).join("");
+  $("#photos").innerHTML = all.filter(p => st.feel === "all" || p.s === st.feel).map(card).join("");
+}
+
+// 找厕所
+let wcN = 6;
+function renderWc() {
+  const near = TOILETS.map(([lat, lng, name, fee, hours]) => ({ lat, lng, name, fee, hours, d: dist({ lat, lng }) })).sort((x, y) => x.d - y.d).slice(0, wcN);
+  $("#wcfrom").textContent = `离${start.zh}最近的公共厕所`;
+  $("#wc").innerHTML = near.map(t => {
+    const by = PLACES.map(p => [dist2(p, t), p]).sort((x, y) => x[0] - y[0])[0];
+    return `<li><div><b lang="${t.name ? "ko" : "zh"}">${t.name || "公共厕所"}</b><span class="small">${t.d < 1000 ? Math.round(t.d / 10) * 10 + " 米" : (t.d / 1000).toFixed(1) + " 公里"}${by[0] < 250 ? `，在${by[1].zh}附近` : ""}${t.fee ? "，可能收费" : ""}${t.hours ? `，${t.hours === "24/7" ? "24 小时" : t.hours}` : ""}</span></div><a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${t.lat},${t.lng}" target="_blank" rel="noopener">带我去</a></li>`;
+  }).join("");
+}
+function dist2(p, q) { return Math.hypot((p.lat - q.lat) * 111320, (p.lng - q.lng) * 88200); }
+
+renderMap(); renderNav(); render(); renderPhoto(); renderWc(); W.forEach(deal);
+
+</script>
+</body>
+</html>
